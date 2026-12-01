@@ -3,7 +3,7 @@
   "short_name": "FastCourier",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#EDF0F5",
   "theme_color": "#EDF0F5",
   "lang": "uk",
@@ -20,5 +20,9 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "display_override": [
+    "fullscreen",
+    "standalone"
   ]
 }
