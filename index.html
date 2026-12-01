@@ -238,8 +238,8 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .calls span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--line);font-size:22px}
 .ofoot{padding-top:8px}
 .wait{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 4px;text-align:center}
-.slide{position:relative;display:grid;place-items:center;height:64px;border-radius:99px;background:var(--primary);color:var(--on-primary);overflow:hidden;touch-action:none}
-.knob{position:absolute;left:6px;top:6px;display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:#fff;color:var(--primary);cursor:grab;touch-action:none}
+.slide{position:relative;display:grid;place-items:center;height:64px;border-radius:99px;background:#2A8659;color:#fff;overflow:hidden;touch-action:none}
+.knob{position:absolute;left:6px;top:6px;display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:#fff;color:#2A8659;cursor:grab;touch-action:none}
 .stxt{display:grid;text-align:center;pointer-events:none}.stxt b{font-size:19px}.stxt small{font-size:13px;opacity:.85}
 .isheet{padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px))}
 .ihead{display:flex;justify-content:space-between;align-items:center}.ihead h2{margin:0;font-size:24px}
@@ -703,10 +703,10 @@ function viewMenu(animate) {
 // Пресети геолокації: реальні координати пунктів у порядку [довгота, широта]
 const CITY = [28.470812, 49.232389]; // Центр: запасна точка, поки немає реальної геолокації
 const LOCATIONS = [
-  { id: 'kyivska', name: 'Київська', venue: "McDonald's вул. Київська", addr: 'вулиця Київська, 3Б, Вінниця, Вінницька область, 21000', at: [28.480420, 49.237489] },
-  { id: 'center', name: 'Центр', venue: "McDonald's Соборна", addr: 'Соборна, м. Вінниця, вул. Соборна, 51А, 21040', at: [28.470812, 49.232389] },
-  { id: 'keltsia', name: 'Келецька', venue: "McDonald's Келецька", addr: 'м. Вінниця, Келецька, 78-В', at: [28.412670, 49.226340] },
-  { id: 'khmelnytske', name: 'Хмельницьке', venue: "McDonald's Хмельницьке шосе", addr: 'м.Вінниця, вул. Хмельницьке шосе, 114-К', at: [28.404640, 49.237940] }
+  { id: 'kyivska', name: 'Київська', venue: 'Гриль 24 Київська', addr: 'район Київська', at: [28.480420, 49.237489] },
+  { id: 'center', name: 'Центр', venue: 'Гриль 24 Центр', addr: 'район Центр', at: [28.470812, 49.232389] },
+  { id: 'keltsia', name: 'Келецька', venue: 'Гриль 24 Келецька', addr: 'район Келецька', at: [28.412670, 49.226340] },
+  { id: 'khmelnytske', name: 'Хмельницьке', venue: 'Гриль 24 Хмельницьке', addr: 'район Хмельницьке', at: [28.404640, 49.237940] }
 ];
 // де зараз курʼєр: реальна позиція, а поки її немає — центр міста
 const here = () => state.pos || CITY;
