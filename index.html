@@ -1131,13 +1131,20 @@ function syncBigDigitsChrome() {
   const active = Boolean(document.querySelector('.bigd'));
   document.documentElement.classList.toggle('bigd-active', active);
   document.body.classList.toggle('bigd-active', active);
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const targetColor = active ? '#0E1110' : (dark ? '#0C111C' : '#EDF0F5');
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
+    if (!m.media || (active && !m.media) || (!active && m.media)) {
+      if (!m.media) m.content = targetColor;
+    }
+  });
   let meta = document.querySelector('meta[name="theme-color"]:not([media])');
   if (!meta) {
     meta = document.createElement('meta');
     meta.name = 'theme-color';
     document.head.appendChild(meta);
   }
-  meta.content = active ? '#0E1110' : (matchMedia('(prefers-color-scheme: dark)').matches ? '#0C111C' : '#EDF0F5');
+  meta.content = targetColor;
 }
 function render() {
   const h = location.hash;
