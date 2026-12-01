@@ -229,7 +229,7 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .blk{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
 .orow2{display:flex;justify-content:space-between;align-items:center}
 .lnk{display:inline-flex;align-items:center;gap:4px;padding:6px 0;border:0;background:none;color:var(--muted);font:500 16px var(--font);cursor:pointer}
-.lnk.call{color:var(--primary);font-weight:700}
+.lnk.call{color:#2A8659;font-weight:700}
 .hcard{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line)}
 .lnk2{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 0;border:0;background:none;color:var(--ink);font:500 17px var(--font);cursor:pointer}
 .info2{margin:0}.info2 dt{margin-top:10px;color:var(--muted);font-size:14px}.info2 dd{margin:0;font-size:17px}
@@ -244,12 +244,12 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .isheet{padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px))}
 .ihead{display:flex;justify-content:space-between;align-items:center}.ihead h2{margin:0;font-size:24px}
 .ilist{list-style:none;margin:8px 0 16px;padding:0}.ilist li{padding:16px 0;border-bottom:1px solid var(--line);font-size:18px}
-.bigd{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;background:#0E1110;color:#EDEFEE}
+.bigd{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;background:#0E1110;color:#EDEFEE}
 .bigd span{font-size:34vmin;font-weight:800;line-height:1;letter-spacing:.04em}
 .bigd b{color:#38B27A;font-size:20vmin;line-height:1.1}
 .bigd.two{gap:1vmin}.bigd.two span{font-size:20vmin}.bigd.two b{font-size:11vmin}
 .ocard .chip2{justify-self:start}
-.bigd.rot90,.bigd.rotm90{right:auto;bottom:auto;width:100vh;height:100vw;transform-origin:0 0}
+.bigd.rot90,.bigd.rotm90{right:auto;bottom:auto;width:100dvh;height:100dvw;transform-origin:0 0}
 .bigd.rot90{transform:translateX(100vw) rotate(90deg)}
 .bigd.rotm90{transform:translateY(100vh) rotate(-90deg)}
 .grab,.osum{touch-action:none}
