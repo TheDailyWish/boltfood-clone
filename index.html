@@ -244,14 +244,15 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .isheet{padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px))}
 .ihead{display:flex;justify-content:space-between;align-items:center}.ihead h2{margin:0;font-size:24px}
 .ilist{list-style:none;margin:8px 0 16px;padding:0}.ilist li{padding:16px 0;border-bottom:1px solid var(--line);font-size:18px}
-.bigd{position:fixed;inset:calc(-1 * env(safe-area-inset-top,0px) - 32px) calc(-1 * env(safe-area-inset-right,0px) - 32px) calc(-1 * env(safe-area-inset-bottom,0px) - 32px) calc(-1 * env(safe-area-inset-left,0px) - 32px);padding:calc(env(safe-area-inset-top,0px) + 32px) calc(env(safe-area-inset-right,0px) + 32px) calc(env(safe-area-inset-bottom,0px) + 32px) calc(env(safe-area-inset-left,0px) + 32px);z-index:2147483647;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;background:#0E1110;color:#EDEFEE}
+html.bigd-active,body.bigd-active{background:#0E1110!important;color-scheme:dark!important}
+.bigd{position:fixed;inset:-25vmax;z-index:2147483647;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#0E1110;color:#EDEFEE}
+.bigd-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;transform-origin:center center}
 .bigd span{font-size:34vmin;font-weight:800;line-height:1;letter-spacing:.04em}
 .bigd b{color:#38B27A;font-size:20vmin;line-height:1.1}
-.bigd.two{gap:1vmin}.bigd.two span{font-size:20vmin}.bigd.two b{font-size:11vmin}
+.bigd.two .bigd-inner{gap:1vmin}.bigd.two span{font-size:20vmin}.bigd.two b{font-size:11vmin}
 .ocard .chip2{justify-self:start}
-.bigd.rot90,.bigd.rotm90{inset:auto;left:-48px;top:-48px;right:auto;bottom:auto;width:calc(100dvh + 96px);height:calc(100dvw + 96px);transform-origin:0 0}
-.bigd.rot90{transform:translateX(calc(100dvw + 96px)) rotate(90deg)}
-.bigd.rotm90{transform:translateY(calc(100dvh + 96px)) rotate(-90deg)}
+.bigd.rot90 .bigd-inner{transform:rotate(90deg)}
+.bigd.rotm90 .bigd-inner{transform:rotate(-90deg)}
 .grab,.osum{touch-action:none}
 .tapx{user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .busy{position:absolute;top:0;left:0;right:0;bottom:0;display:grid;place-items:center;z-index:5}
@@ -901,7 +902,7 @@ function tickPrep() {
   updateVenuePin();
 }
 const homeRoute = () => ['', '#/'].includes(location.hash);
-const renderLive = () => { if (homeRoute()) render(); }; // таймери не перемальовують інші екрани (щоб не збити форму)
+const renderLive = () => { if (homeRoute()) render(); else syncBigDigitsChrome(); }; // таймери не перемальовують інші екрани (щоб не збити форму)
 
 // Тип замовлення (одинарне чи подвійне) зберігається в localStorage і діє на наступні замовлення
 const PREFS_KEY = 'fastcourier.prefs';
@@ -1088,7 +1089,7 @@ function bigDigits() {
   const portrait = innerHeight >= innerWidth;
   const rot = state.tilt && portrait ? (state.tilt > 0 ? ' rot90' : ' rotm90') : '';
   const group = c => '<span>' + esc(c.code.slice(1)) + '</span><b>' + esc(c.client) + '</b>';
-  return '<div class="bigd' + (L.second ? ' two' : '') + rot + '" aria-label="Великі цифри">' + group(L) + (L.second ? group(L.second) : '') + '</div>';
+  return '<div class="bigd' + (L.second ? ' two' : '') + rot + '" aria-label="Великі цифри"><div class="bigd-inner">' + group(L) + (L.second ? group(L.second) : '') + '</div></div>';
 }
 const FLIP = /iPhone|iPad|iPod/.test(navigator.userAgent) ? -1 : 1; // в iOS знак осі протилежний
 function onMotion(e) {
@@ -1096,7 +1097,7 @@ function onMotion(e) {
   if (!a || a.x == null) return;
   const x = a.x * FLIP;
   const t = x > 6 ? 90 : x < -6 ? -90 : Math.abs(x) < 3 ? 0 : state.tilt; // між 3 і 6 лишаємо попереднє значення
-  if (t !== state.tilt) { state.tilt = t; if (!state.orderEdit) renderLive(); } // під час правки форму не перемальовуємо, щоб не втратити введене
+  if (t !== state.tilt) { state.tilt = t; if (!state.orderEdit) renderLive(); else syncBigDigitsChrome(); } // під час правки форму не перемальовуємо, щоб не втратити введене
 }
 let motionOn = false;
 function enableMotion(gesture) {
@@ -1126,6 +1127,18 @@ function saveOrderEdit() {
   return true;
 }
 
+function syncBigDigitsChrome() {
+  const active = Boolean(document.querySelector('.bigd'));
+  document.documentElement.classList.toggle('bigd-active', active);
+  document.body.classList.toggle('bigd-active', active);
+  let meta = document.querySelector('meta[name="theme-color"]:not([media])');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    document.head.appendChild(meta);
+  }
+  meta.content = active ? '#0E1110' : (matchMedia('(prefers-color-scheme: dark)').matches ? '#0C111C' : '#EDF0F5');
+}
 function render() {
   const h = location.hash;
   const m = h.match(/^#\/order\/(\d+)/);
@@ -1139,6 +1152,7 @@ function render() {
   document.getElementById('map').classList.toggle('off', !home);
   root.innerHTML = order ? viewDetail(order) : h === '#/orders' ? viewList() : h === '#/setup' ? viewSetup() : h === '#/vehicle' ? viewVehicle() : h === '#/menu' ? viewHome() + viewMenu(!prevHash || prevHash === '#/') : h === '#/settings' ? viewSettings() : h === '#/deliveries' ? viewDeliveries() : h === '#/cash' ? viewCash() : h === '#/pay' ? viewPay() : viewHome();
   prevHash = h;
+  syncBigDigitsChrome();
 }
 
 document.addEventListener('click', e => {
