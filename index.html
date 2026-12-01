@@ -1093,10 +1093,22 @@ function syncBigTheme(active) {
     m.content = active ? '#0E1110' : m.dataset.orig;
   });
 }
+let bigFsRequested = false;
+function syncBigFullscreen(show) {
+  if (!document.documentElement.requestFullscreen) return;
+  if (show && !document.fullscreenElement && !bigFsRequested) {
+    bigFsRequested = true;
+    document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => { bigFsRequested = false; });
+  } else if (!show) {
+    bigFsRequested = false;
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+}
 function renderBigOverlay() {
   const L = state.live;
   const show = Boolean((L && L.phase === 'at_venue' && L.ready) && !state.orderEdit && (state.tilt || state.landscape));
   syncBigTheme(show);
+  syncBigFullscreen(show);
   document.documentElement.style.backgroundColor = show ? '#0E1110' : '';
   document.body.style.backgroundColor = show ? '#0E1110' : '';
   let el = document.getElementById('bigd-overlay');
