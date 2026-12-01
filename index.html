@@ -15,33 +15,33 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <style>
-/* ---------- Токені: світла тема, потім темна ---------- */
+/* ---------- Токени: світла тема, потім темна ---------- */
 :root{
-  --bg:#EDF0F5; --surface:#FFFFFF; --ink:#0F1626; --muted: #5B6578; --line: # DCE1EA;
-  --primary:#2B44F0; --on-primary:#FFFFFF; --halo: rgba (43,68,240,.18);
+  --bg:#EDF0F5; --surface:#FFFFFF; --ink:#0F1626; --muted:#5B6578; --line:#DCE1EA;
+  --primary:#2B44F0; --on-primary:#FFFFFF; --halo:rgba(43,68,240,.18);
   --new-fg:#8A5200; --new-bg:#FFEFD0; --go-fg:#1D36C7; --go-bg:#E2E7FF; --done-fg:#0B6B49; --done-bg:#D9F3E8;
   --font:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --danger: # D92D3A; --map-land:#E7ECE5; --map-street:#F7F9F5; --map-water:#B9D5EC; --map-park:#CDE5C6; --zone:rgba(255,166,43,.3); --zone-line: # D9822B;
+  --danger:#D92D3A; --map-land:#E7ECE5; --map-street:#F7F9F5; --map-water:#B9D5EC; --map-park:#CDE5C6; --zone:rgba(255,166,43,.3); --zone-line:#D9822B;
   color-scheme:light;
   box-sizing:border-box;
-  padding-top: env (safe-area-inset-top, 0px);
-  padding-bottom: env (safe-area-inset-bottom, 0px);
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark) {
+@media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0C111C; --surface:#151C2B; --ink:#EEF1F8; --muted: # 9AA5BA; --line: #263048;
-    --primary:#7B8DFF; --on-primary:#0C111C; --halo: rgba (123,141,255,.22);
+    --bg:#0C111C; --surface:#151C2B; --ink:#EEF1F8; --muted:#9AA5BA; --line:#263048;
+    --primary:#7B8DFF; --on-primary:#0C111C; --halo:rgba(123,141,255,.22);
     --new-fg:#FFC15A; --new-bg:#3A2B10; --go-fg:#AEBAFF; --go-bg:#212B5C; --done-fg:#5FD9A4; --done-bg:#12372A;
     --map-land:#1A2130; --map-street:#252E3F; --map-water:#1E3652; --map-park:#1E3A2C; --zone:rgba(255,166,43,.22); --zone-line:#E0903A;
-    color-scheme: dark;
+    color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0C111C; --surface:#151C2B; --ink:#EEF1F8; --muted: # 9AA5BA; --line: #263048;
-  --primary:#7B8DFF; --on-primary:#0C111C; --halo: rgba (123,141,255,.22);
+  --bg:#0C111C; --surface:#151C2B; --ink:#EEF1F8; --muted:#9AA5BA; --line:#263048;
+  --primary:#7B8DFF; --on-primary:#0C111C; --halo:rgba(123,141,255,.22);
   --new-fg:#FFC15A; --new-bg:#3A2B10; --go-fg:#AEBAFF; --go-bg:#212B5C; --done-fg:#5FD9A4; --done-bg:#12372A;
   --map-land:#1A2130; --map-street:#252E3F; --map-water:#1E3652; --map-park:#1E3A2C; --zone:rgba(255,166,43,.22); --zone-line:#E0903A;
-  color-scheme: dark;
+  color-scheme:dark;
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
@@ -74,7 +74,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--fon
 .meta{color:var(--muted);font-size:14px}
 .fee{font-size:20px;font-weight:800}
 
-/* Маршрут: рейка між точками паркану та доставки */
+/* Маршрут: рейка між точками забору та доставки */
 .route{list-style:none;margin:0;padding:0}
 .stop{position:relative;padding:0 0 14px 28px}
 .stop:last-child{padding-bottom:0}
@@ -109,7 +109,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--fon
 .done-note{width:100%;margin:0;padding:16px 0;text-align:center;color:var(--done-fg);font-weight:600}
 
 /* Сповіщення */
-#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:90%;padding:10px 16px;background:var(--ink);color:var(--bg);border-radius:12px;font-weight:500;text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:otransformity.
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:90%;padding:10px 16px;background:var(--ink);color:var(--bg);border-radius:12px;font-weight:500;text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:opacity .2s,transform .2s}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- Карта ---------- */
@@ -120,19 +120,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--fon
 .over{position:absolute;left:16px;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;justify-content:space-between}
 .over .fab{position:static}
 .fab.on{color:var(--primary)}
-.status{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:99px;background:var(--surface);font-weight:600;box-shadow:0 2px 10px rgba(0,10px)
-.spin{width:20px;height:20px;border:3px solid var(-line);border-top-color:var(--primary);border-radius:50%;animation:sp 1s linear infinite}
+.status{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:99px;background:var(--surface);font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.spin{width:20px;height:20px;border:3px solid var(--line);border-top-color:var(--primary);border-radius:50%;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-.bottom{position:absolute;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+.bottom{position:absolute;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 .btn.round{width:100%;border-radius:99px;padding:18px}
 .btn.danger{background:var(--danger);color:#fff}
 .btn:disabled{background:var(--line);color:var(--muted);cursor:default}
 .scrim{position:absolute;inset:0;background:rgba(10,14,24,.45)}
 .dialog{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);background:var(--surface);border-radius:20px;overflow:hidden;text-align:center}
 .dialog h2{margin:0;padding:28px 20px;font-size:21px;line-height:1.3}
-.dbtns{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(-line)}
+.dbtns{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
 .dbtns button{padding:16px;border:0;background:none;color:var(--primary);font:700 17px var(--font);cursor:pointer}
-.dbtns button+button{border-left:1px solid var(-line)}
+.dbtns button+button{border-left:1px solid var(--line)}
 
 /* ---------- Підготовка до виходу онлайн ---------- */
 .tb{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin-bottom:18px}
@@ -143,17 +143,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--fon
 .ico{width:32px;text-align:center;font-size:24px}
 .sec{margin:28px 0 8px;font-size:21px;font-weight:700}
 .checks,.opts{list-style:none;margin:0;padding:0}
-.check,.opt{display:flex;align-items:center;gap:12px;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(-line);background:none;color:var(--ink);font:50 var(--font);text-align:left;cursor:pointer}
+.check,.opt{display:flex;align-items:center;gap:12px;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:500 17px var(--font);text-align:left;cursor:pointer}
 .check{justify-content:space-between}.check svg{flex:none;color:var(--done-fg)}.check.bad svg{color:var(--danger)}
 .opt span:nth-child(2){flex:1}
 .opt input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--muted);border-radius:50%;background:var(--surface)}
 .opt input:checked{border:8px solid var(--primary)}
 
-/* ---------- Меню та настройки ---------- */
+/* ---------- Меню та налаштування ---------- */
 .who{display:flex;align-items:center;gap:16px;width:100%;margin:8px 0 18px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .who b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em}
 .avatar{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:50%;background:var(--primary);font-size:30px}
-.mrow{display:flex;align-items:center;gap:16px;width:100%;padding:18px 0;border:0;border-bottom:1px solid var(-line);background:none;color:var(--ink);font:500 18 var(--font);text-align:left;text-decoration:none;cursor:pointer}
+.mrow{display:flex;align-items:center;gap:16px;width:100%;padding:18px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:500 18px var(--font);text-align:left;text-decoration:none;cursor:pointer}
 .mrow span:nth-child(2){flex:1}.mrow svg:last-child{color:var(--muted)}
 .opt .grow{flex:1}
 .wtxt{flex:1;min-width:0}
@@ -169,7 +169,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--fon
 .pcircle.add{border-style:dashed;color:var(--muted);font-size:26px;line-height:1}
 .pcircle.add[aria-pressed="true"]{color:var(--on-primary)}
 .pdel{align-self:center;padding:8px;border:0;background:none;color:var(--danger);font:600 15px var(--font);cursor:pointer}
-/* ---------- Доставка, готівка, оплата ---------- */
+/* ---------- Доставки, готівка, оплата ---------- */
 a.btn{display:block;text-align:center;text-decoration:none}
 .bar.col{flex-direction:column}
 .bar.col .notice{margin:0}
@@ -188,14 +188,14 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .cashbox{display:grid;place-content:center;gap:16px;min-height:55vh;text-align:center}
 .cashbox p{margin:0;color:var(--muted)}
 .cashin{display:flex;align-items:baseline;justify-content:center;gap:6px;font-size:48px;font-weight:800}
-.cashin input{width:6ch;padding:0;border:0;border-bottom:2px solid var(-line);background:none;color:var(--ink);font:inherit;text-align:right}
+.cashin input{width:6ch;padding:0;border:0;border-bottom:2px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:right}
 .big{margin:8px 0 18px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .info{margin:0 0 14px;padding:14px 16px;border-radius:14px;background:var(--go-bg);color:var(--go-fg)}
 .days{list-style:none;margin:0;padding:0}
 .dayrow{display:grid;grid-template-columns:1fr 84px 104px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .dayrow.head{color:var(--muted);font-size:13px}
-.dayrow input{width:100%;padding:10px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:500 16px var(--font);
-.sheet{position:fixed;top:0;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24 env(safe-area-inset-bottom,0px));background:var(--bg)}
+.dayrow input{width:100%;padding:10px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:500 16px var(--font);text-align:right}
+.sheet{position:fixed;top:0;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));background:var(--bg)}
 .sheet.rise{animation:rise .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes rise{from{transform:translateY(100%)}to{transform:none}}
 
@@ -209,13 +209,13 @@ a.btn{display:block;text-align:center;text-decoration:none}
 
 /* ---------- Замовлення на карті ---------- */
 .over.top{top:calc(84px + env(safe-area-inset-top,0px));bottom:auto;justify-content:flex-end}
-.decline{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:84px;right:16px;height:52px;border:0;border-radius:99px;background:var(--surface);col; 18px var(--font);box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
-.ocard,.osheet,.isheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:22px 22px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.
-.ocard{display:grid;gap:12px;padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px))}}
+.decline{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:84px;right:16px;height:52px;border:0;border-radius:99px;background:var(--surface);color:var(--danger);font:700 18px var(--font);box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+.ocard,.osheet,.isheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:22px 22px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.18)}
+.ocard{display:grid;gap:12px;padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px))}
 .orow{display:flex;gap:14px;align-items:flex-start}
 .orow b{display:block;font-size:19px}.orow span{display:block}.orow small,.orow2{color:var(--muted)}
 .oi{width:28px;text-align:center;font-size:22px}
-.osheet{display:flex;flex-direction:column;max-height:88%;padding:0 16px calc(12px + env(safe-area-inset-bottom,0px))}}
+.osheet{display:flex;flex-direction:column;max-height:88%;padding:0 16px calc(12px + env(safe-area-inset-bottom,0px))}
 .grab{align-self:center;width:60px;height:24px;padding:0;border:0;background:none;cursor:pointer}
 .grab::after{content:"";display:block;width:44px;height:5px;margin:10px auto 0;border-radius:3px;background:var(--line)}
 .osum{display:grid;gap:6px;padding-bottom:10px}
@@ -226,12 +226,12 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .chip2.ok{background:var(--done-bg);color:var(--done-fg)}
 .odet{max-height:0;overflow:hidden;transition:max-height .3s}
 .exp .odet{max-height:55vh;overflow:auto}
-.blk{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(-line)}
+.blk{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
 .orow2{display:flex;justify-content:space-between;align-items:center}
 .lnk{display:inline-flex;align-items:center;gap:4px;padding:6px 0;border:0;background:none;color:var(--muted);font:500 16px var(--font);cursor:pointer}
 .lnk.call{color:#2A8659;font-weight:700}
-.hcard{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(-line)}
-.lnk2{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 0;border:0;background:none;color:var(--ink);font:500 17px var(--font);cur:
+.hcard{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line)}
+.lnk2{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 0;border:0;background:none;color:var(--ink);font:500 17px var(--font);cursor:pointer}
 .info2{margin:0}.info2 dt{margin-top:10px;color:var(--muted);font-size:14px}.info2 dd{margin:0;font-size:17px}
 .calls{display:flex;gap:16px;padding:14px 0}
 .calls button{display:grid;gap:4px;justify-items:center;border:0;background:none;color:var(--ink);font:500 14px var(--font);cursor:pointer}
@@ -239,12 +239,12 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .ofoot{padding-top:8px}
 .wait{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 4px;text-align:center}
 .slide{position:relative;display:grid;place-items:center;height:64px;border-radius:99px;background:#2A8659;color:#fff;overflow:hidden;touch-action:none}
-.knob{position:absolute;left:6px;top:6px;display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:#fff;color:#2A8659;curne:grab:
+.knob{position:absolute;left:6px;top:6px;display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:#fff;color:#2A8659;cursor:grab;touch-action:none}
 .stxt{display:grid;text-align:center;pointer-events:none}.stxt b{font-size:19px}.stxt small{font-size:13px;opacity:.85}
 .isheet{padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px))}
 .ihead{display:flex;justify-content:space-between;align-items:center}.ihead h2{margin:0;font-size:24px}
-.ilist{list-style:none;margin:8px 0 16px;padding:0}.ilist li{padding:16px 0;border-bottom:1px solid var(-line);font-size:18px}
-.bigd{position:fixed;top:calc(-1 * env(safe-area-inset-top,0px) - 24px); 24px); calc(env(safe-area-inset-bottom,0px) + 48px) calc(env(safe-area-inset-left,0px) + 24px);z-index:2147483647;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;background:#0E1110;color:#EDEFEE}
+.ilist{list-style:none;margin:8px 0 16px;padding:0}.ilist li{padding:16px 0;border-bottom:1px solid var(--line);font-size:18px}
+.bigd{position:fixed;top:calc(-1 * env(safe-area-inset-top,0px) - 24px);left:calc(-1 * env(safe-area-inset-left,0px) - 24px);right:calc(-1 * env(safe-area-inset-right,0px) - 24px);bottom:calc(-1 * env(safe-area-inset-bottom,0px) - 48px);padding:calc(env(safe-area-inset-top,0px) + 24px) calc(env(safe-area-inset-right,0px) + 24px) calc(env(safe-area-inset-bottom,0px) + 48px) calc(env(safe-area-inset-left,0px) + 24px);z-index:2147483647;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;background:#0E1110;color:#EDEFEE}
 .bigd span{font-size:34vmin;font-weight:800;line-height:1;letter-spacing:.04em}
 .bigd b{color:#38B27A;font-size:20vmin;line-height:1.1}
 .bigd.two{gap:1vmin}.bigd.two span{font-size:20vmin}.bigd.two b{font-size:11vmin}
@@ -279,22 +279,22 @@ a.btn{display:block;text-align:center;text-decoration:none}
 'use strict';
 
 /* ---------- Утиліти ---------- */
-const MIN = 60 000;
-const fmtMoney = n => new Intl.NumberFormat('uk-UA').format(n) + '₴';
-const fmtTime = t => New Date(t).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
-const fmtKm = n => n.toLocaleString('uk-UA') + 'км';
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }
+const MIN = 60000;
+const fmtMoney = n => new Intl.NumberFormat('uk-UA').format(n) + ' ₴';
+const fmtTime = t => new Date(t).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+const fmtKm = n => n.toLocaleString('uk-UA') + ' км';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const plural = (n, [one, few, many]) => {
-  const m = n% 100, d = n% 10;
-  return m > 10 && m < 20? many: d === 1? one : d > 1 && d < 5 ? few: many;
+  const m = n % 100, d = n % 10;
+  return m > 10 && m < 20 ? many : d === 1 ? one : d > 1 && d < 5 ? few : many;
 };
 
 /* ---------- Модель: статуси та переходи ---------- */
 const STATUS = {
-  assigned: { label: 'Нове', cls: 'is-new', cta: 'Прийняти замовлення', next: 'to_pickup', toast: 'Замовлення прийнято' },
-  to_pickup: { label: 'Прямуєте до ресторану', cls: 'is-go', cta: 'Забравши замовлення', next: 'to_client', toast: 'Замовлення забрано' },
-  to_client: { label: 'Щастите клієнтові', cls: 'is-go', cta: 'Доставивши', next: 'delivered', toast: 'Замовлення доставлено' },
-  delivered: { label: 'Доставлено', cls: 'is-done' }
+  assigned:  { label: 'Нове',            cls: 'is-new', cta: 'Прийняти замовлення', next: 'to_pickup', toast: 'Замовлення прийнято' },
+  to_pickup: { label: 'Прямуєте до ресторану', cls: 'is-go',  cta: 'Забрав замовлення',  next: 'to_client', toast: 'Замовлення забрано' },
+  to_client: { label: 'Везете клієнту',   cls: 'is-go',  cta: 'Доставив',      next: 'delivered', toast: 'Замовлення доставлено' },
+  delivered: { label: 'Доставлено',        cls: 'is-done' }
 };
 const isDone = o => o.status === 'delivered';
 const inProgress = o => o.status === 'to_pickup' || o.status === 'to_client';
@@ -311,17 +311,17 @@ const state = {
   profile: null, // активний профіль (посилання на елемент profiles)
   editing: false,
   adding: false,
-  finance: { cash: 735.4, days: {}, done: [] }, // готівка, правки днями і виконані замовлення (localStorage)
+  finance: { cash: 735.4, days: {}, done: [] }, // готівка, правки по днях і виконані замовлення (localStorage)
   payMethod: null,
   live: null, // поточне замовлення
   expanded: false,
   itemsOpen: false,
   landscape: false,
-  tilt: 0, // нахил телефону за акселерометром: 0, 90 або -90
+  tilt: 0, // нахил телефона за акселерометром: 0, 90 або -90
   busy: false, // коротка затримка з крутилкою після «Видано»
   orderEdit: false,
-  orderType: 'single', // 'single' або 'double' (двічі: два клієнти)
-  location: 'center', // заклад, з якого надходять замовлення (id з LOCATIONS)
+  orderType: 'single', // 'single' або 'double' (подвійне: два клієнти)
+  location: 'center', // заклад, з якого приходять замовлення (id з LOCATIONS)
   pos: null,
   acc: null,
   perm: 'prompt',
@@ -332,27 +332,27 @@ const state = {
     { text: 'Режим економії енергії вимкнено', ok: true }
   ],
   orders: [
-    { id: 2417, shop: 'Пекарня «Мука»', from: 'вул. Садова, 14', to: 'вул. Лісова, 8, кв. 42', client: 'Ганна',
-      note: 'Домофон 42, 3 поверх. Телефонуйте за 2 хвилини', items: 3, km: 3.2, eta: 18, fee: 69, tip: 20, cash: 0, статус: 'assigned', at: t0 - 2 * MIN },
+    { id: 2417, shop: 'Пекарня «Борошно»', from: 'вул. Садова, 14', to: 'вул. Лісова, 8, кв. 42', client: 'Анна',
+      note: 'Домофон 42, 3 поверх. Зателефонуйте за 2 хвилини', items: 3, km: 3.2, eta: 18, fee: 69, tip: 20, cash: 0, status: 'assigned', at: t0 - 2 * MIN },
     { id: 2416, shop: 'Суші Норі', from: 'просп. Миру, 31', to: 'вул. Річкова, 5, кв. 17', client: 'Ігор',
-      note: '', items: 2, km: 5.4, eta: 26, fee: 94, tip: 0, cash: 480, статус: 'assigned', at: t0 - 5 * MIN },
-    { id: 2415, shop: 'Бургерна "Гриль 24"', from: 'вул. Шкільна, 3', to: 'вул. Паркова, 27, кв. 9', client: 'Марія',
+      note: '', items: 2, km: 5.4, eta: 26, fee: 94, tip: 0, cash: 480, status: 'assigned', at: t0 - 5 * MIN },
+    { id: 2415, shop: 'Бургерна «Гриль 24»', from: 'вул. Шкільна, 3', to: 'вул. Паркова, 27, кв. 9', client: 'Марія',
       note: 'Залиште біля дверей', items: 4, km: 2.1, eta: 12, fee: 58, tip: 15, cash: 0, status: 'assigned', at: t0 - 25 * MIN },
-    { id: 2410, shop: 'Кав'ярня «Зерно»', від: 'вул. Нова, 7', to: 'вул. Південна, 12, кв. 5', client: 'Олег',
-      note: '', items: 2, km: 1.8, eta: 10, fee: 72, tip: 0, cash: 0, статус: 'delivered', at: t0 - 70 * MIN, done: t0 - 40 * MIN },
-    { id: 2408, shop: 'Піца Б'янка', від: 'вул. Центральна, 2', to: 'вул. Зарічна, 19, кв. 3', client: 'Олена',
-      note: '', items: 1, km: 4.6, eta: 22, fee: 85, tip: 25, cash: 0, статус: 'delivered', at: t0 - 130 * MIN, done: t0 - 95 * MIN },
-    { id: 2405, shop: 'Лапша Хару', from: 'просп. Миру, 18', to: 'вул. Озерна, 4, кв. 31', client: 'Павло',
-      note: '', items: 3, km: 2.9, eta: 15, fee: 63, tip: 0, cash: 0, статус: 'delivered', at: t0 - 190 * MIN, done: t0 - 160 * MIN }
+    { id: 2410, shop: 'Кав’ярня «Зерно»', from: 'вул. Нова, 7', to: 'вул. Південна, 12, кв. 5', client: 'Олег',
+      note: '', items: 2, km: 1.8, eta: 10, fee: 72, tip: 0, cash: 0, status: 'delivered', at: t0 - 70 * MIN, done: t0 - 40 * MIN },
+    { id: 2408, shop: 'Піца Б’янка', from: 'вул. Центральна, 2', to: 'вул. Зарічна, 19, кв. 3', client: 'Олена',
+      note: '', items: 1, km: 4.6, eta: 22, fee: 85, tip: 25, cash: 0, status: 'delivered', at: t0 - 130 * MIN, done: t0 - 95 * MIN },
+    { id: 2405, shop: 'Локшина Хару', from: 'просп. Миру, 18', to: 'вул. Озерна, 4, кв. 31', client: 'Павло',
+      note: '', items: 3, km: 2.9, eta: 15, fee: 63, tip: 0, cash: 0, status: 'delivered', at: t0 - 190 * MIN, done: t0 - 160 * MIN }
   ]
 };
 const byId = id => state.orders.find(o => o.id === id);
 
 /* ---------- Логіка ---------- */
 function advance(id) {
-  const o = byId (id), s = STATUS [o.status];
+  const o = byId(id), s = STATUS[o.status];
   if (!s.next) return;
-  if (o.status === 'assigned' && state.orders.some(inProgress)) return toast('Спершу завершіть поточне замовлення');
+  if (o.status === 'assigned' && state.orders.some(inProgress)) return toast('Спочатку завершіть поточне замовлення');
   o.status = s.next;
   if (isDone(o)) o.done = Date.now();
   toast(s.toast);
@@ -367,8 +367,8 @@ function askOffline() {
   state.dialog = true;
 }
 
-/* ---------- Екрані ---------- */
-const ARROW = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-2 6 10l6 6"/></svg>';
+/* ---------- Екрани ---------- */
+const ARROW = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>';
 
 function route(o) {
   const toClient = o.status === 'to_client', finished = isDone(o);
@@ -382,10 +382,10 @@ function route(o) {
 }
 
 function card(o) {
-  const s = STATUS [o.status];
-  const meta = isDone(o)? 'Доставлено про ' + fmtTime(o.done) : fmtKm(o.km) + ', близько '+ o.eta + 'хв';
-  return '<li><a class="card" href="#/order/' + o.id + '">'' +
-    '<div class="row"><span class="shop">' + esc(o.shop) + '</span><span class="chip' + s.cls + '">' + s.label + '</span></div>' +
+  const s = STATUS[o.status];
+  const meta = isDone(o) ? 'Доставлено о ' + fmtTime(o.done) : fmtKm(o.km) + ', близько ' + o.eta + ' хв';
+  return '<li><a class="card" href="#/order/' + o.id + '">' +
+    '<div class="row"><span class="shop">' + esc(o.shop) + '</span><span class="chip ' + s.cls + '">' + s.label + '</span></div>' +
     route(o) +
     '<div class="foot"><span class="meta">' + meta + '</span><span class="fee">' + fmtMoney(o.fee + o.tip) + '</span></div>' +
     '</a></li>';
@@ -395,20 +395,20 @@ function viewList() {
   const finished = state.orders.filter(isDone).sort((a, b) => b.done - a.done);
   const open = state.orders
     .filter(o => !isDone(o) && (state.online || inProgress(o)))
-    . sort ((a, b) => inProgress(b) - inProgress(a) || b.at - a.at);
+    .sort((a, b) => inProgress(b) - inProgress(a) || b.at - a.at);
   const list = state.tab === 'active' ? open : finished;
 
-  const todayStr = New Date().toDateString();
+  const todayStr = new Date().toDateString();
   const today = finished.filter(o => new Date(o.done).toDateString() === todayStr);
   const sum = today.reduce((s, o) => s + o.fee + o.tip, 0);
   const todayText = today.length
-    ? 'Сьогодні ви заробили <strong>' + fmtMoney(sum) + '</strong> за ' + today.length + ' ' + plural(today.length, ['доставку', 'доставки', 'доставок']))
+    ? 'Сьогодні ви заробили <strong>' + fmtMoney(sum) + '</strong> за ' + today.length + ' ' + plural(today.length, ['доставку', 'доставки', 'доставок'])
     : 'Сьогодні ще не було доставок';
 
-  let empty = ['Віконаних замовлень поки немає', 'Доставлені замовлення з'являтися в цьому списку.'];
+  let empty = ['Виконаних замовлень поки немає', 'Доставлені замовлення з’являться в цьому списку.'];
   if (state.tab === 'active') {
     empty = state.online
-      ? ['Нових замовлень поки немає', 'Вони з'являтися тут, щойно надійдуть.']
+      ? ['Нових замовлень поки немає', 'Вони з’являться тут, щойно надійдуть.']
       : ['Ви офлайн', 'Вийдіть онлайн на карті, щоб отримувати нові замовлення.'];
   }
   const body = list.length
@@ -425,24 +425,24 @@ function viewList() {
 }
 
 function viewDetail(o) {
-  const s = STATUS [o.status];
-  const attr = 'data-id="' + o.id + '"';
+  const s = STATUS[o.status];
+  const attr = ' data-id="' + o.id + '"';
   let actions;
   if (isDone(o)) {
-    actions = '<p class="done-note">Доставлено про ' + fmtTime(o.done) + '</p>';
+    actions = '<p class="done-note">Доставлено о ' + fmtTime(o.done) + '</p>';
   } else {
     actions = (o.status === 'assigned' ? '<button class="btn ghost" data-act="reject"' + attr + '>Відхилити</button>' : '') +
       '<button class="btn" data-act="advance"' + attr + '>' + s.cta + '</button>';
   }
   return '<a class="back" href="#/orders">' + ARROW + 'Замовлення</a>' +
-    '<div class="row"><h1 class="title">Замовлення №' + o.id + '</h1><span class="chip' + s.cls + '">' + s.label + '</span></div>' +
+    '<div class="row"><h1 class="title">Замовлення №' + o.id + '</h1><span class="chip ' + s.cls + '">' + s.label + '</span></div>' +
     '<section class="panel">' + route(o) +
       (o.note ? '<p class="note">Коментар клієнта: ' + esc(o.note) + '</p>' : '') + '</section>' +
-    (o.cash && !isDone(o) ? '<p class="notice">Клієнт платити готівкою: візьміть ' + fmtMoney(o.cash) + '</p>' : '') +
+    (o.cash && !isDone(o) ? '<p class="notice">Клієнт платить готівкою: візьміть ' + fmtMoney(o.cash) + '</p>' : '') +
     '<section class="panel"><dl class="sum">' +
-      '<dt>Позицій при замовленні</dt><dd>' + o.items + '</dd>' +
+      '<dt>Позицій у замовленні</dt><dd>' + o.items + '</dd>' +
       '<dt>Відстань</dt><dd>' + fmtKm(o.km) + '</dd>' +
-      '<dt>Година біля дороги</dt><dd>близько ' + o.eta + ' хв</dd></dl></section>' +
+      '<dt>Час у дорозі</dt><dd>близько ' + o.eta + ' хв</dd></dl></section>' +
     '<section class="panel"><dl class="sum">' +
       '<dt>Доставка</dt><dd>' + fmtMoney(o.fee) + '</dd>' +
       (o.tip ? '<dt>Чайові</dt><dd>' + fmtMoney(o.tip) + '</dd>' : '') +
@@ -471,31 +471,31 @@ const VEHICLES = [
   { id: 'ebike', label: 'Електровелосипед', ico: '🚲⚡' },
   { id: 'foot', label: 'Пішки', ico: '🚶' }
 ];
-const svg = d => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" '</svg>';
+const svg = d => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const topbar = (href, label, icon, title) =>
   '<header class="tb"><a class="tbb" href="' + href + '" aria-label="' + label + '">' + icon + '</a><h1>' + title + '</h1><span></span></header>';
 /* ---------- Mapbox і геолокація ---------- */
-mapboxgl.accessToken = 'pk.eyJ1IjoidGhlZGFpbHl3aXNoIiwiYSI6ImNtdjhpb3BuZjBzczcyeXNnNzdnNnZ6NWoifQ.IO7yuRNTqssk1ODG30z33w'; // Публічний токен (pk.), між його за URL у кабінеті Mapbox
+mapboxgl.accessToken = 'pk.eyJ1IjoidGhlZGFpbHl3aXNoIiwiYSI6ImNtdjhpb3BuZjBzczcyeXNnNzdnNnZ6NWoifQ.IO7yuRNTqssk1ODG30z33w'; // публічний токен (pk.), обмеж його за URL у кабінеті Mapbox
 let map, meMarker, watchId = null;
 
 function initMap() {
   const dark = matchMedia('(prefers-color-scheme: dark)').matches;
   map = new mapboxgl.Map({
     container: 'map', style: 'mapbox://styles/mapbox/' + (dark ? 'dark-v11' : 'streets-v12'),
-    центр: here(), zoom: 13, відтворенняControl: false, logoПозиція: 'top-right'
+    center: here(), zoom: 13, attributionControl: false, logoPosition: 'top-right'
   });
   map.addControl(new mapboxgl.AttributionControl({ compact: true }), 'top-right');
   const dot = document.createElement('div');
   dot.className = 'me';
-  meMarker = новий mapboxgl.Marker({ element: dot }).setLngLat(here()).addTo(map);
+  meMarker = new mapboxgl.Marker({ element: dot }).setLngLat(here()).addTo(map);
   map.on('move', syncLocateButton);
 }
 
-// карта відцентрована на користувачі, якщо його точка збігається з центром екрану
+// карта відцентрована на користувачі, якщо його точка збігається з центром екрана
 function isCentered() {
   if (!map) return true;
-  const = map.project(here()), c = map.project(map.getCenter());
-  return Math.hypot(ax - cx, ay - cy) < 8;
+  const a = map.project(here()), c = map.project(map.getCenter());
+  return Math.hypot(a.x - c.x, a.y - c.y) < 8;
 }
 function syncLocateButton() {
   const b = document.querySelector('[data-act="locate"]');
@@ -503,7 +503,7 @@ function syncLocateButton() {
 }
 function updateMe() {
   if (meMarker) meMarker.setLngLat(here());
-  if (state.live) syncRoute(false); // лінія маршруту рухається разом із кур'єром
+  if (state.live) syncRoute(false); // лінія маршруту рухається разом із курʼєром
 }
 function flyToMe() {
   updateMe();
@@ -522,7 +522,7 @@ function startWatch() {
     state.acc = p.coords.accuracy;
     state.perm = 'granted';
     updateMe();
-    if (first) {first = false; flyToMe(); }
+    if (first) { first = false; flyToMe(); }
     if (location.hash === '#/setup' && geoOk() !== before) render();
   }, err => {
     const before = geoOk();
@@ -532,7 +532,7 @@ function startWatch() {
   }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
 }
 
-// Маршрут замовлення на карті Mapbox: лінія кур'єр → заклад → клієнт і дві мітки
+// Маршрут замовлення на карті Mapbox: лінія курʼєр → заклад → клієнт і дві мітки
 const hereLL = () => here();
 let routeMarkers = [];
 let venueEl = null;
@@ -542,14 +542,14 @@ function updateVenuePin() {
   if (!venueEl || !L) return;
   const prep = ['to_venue', 'at_venue'].includes(L.phase) && !L.ready;
   const v = minsLeft(L);
-  venueEl.textContent = prep? String(v).replace('-', '−') + '\nхв' : '🍴';
+  venueEl.textContent = prep ? String(v).replace('-', '−') + '\nхв' : '🍴';
   venueEl.classList.toggle('t', prep);
 }
-const pin = (cls, ico) => { const el = document.createElement('div'); el.className = 'pin' + cls; el.textContent = ico; return el; };
-// точки маршруту рахуються від поточного положення кур'єра, тому лінія рухається разом із ним
+const pin = (cls, ico) => { const el = document.createElement('div'); el.className = 'pin ' + cls; el.textContent = ico; return el; };
+// точки маршруту рахуються від поточного положення курʼєра, тому лінія рухається разом із ним
 function routePoints() {
   const L = state.live;
-  if (! L) return [];
+  if (!L) return [];
   const st = liveStops(L);
   return [hereLL(), ...(st.venue ? [st.venue] : []), ...st.clients];
 }
@@ -560,37 +560,37 @@ function syncRoute(fit = true) {
   const data = { type: 'FeatureCollection', features: pts.length ? [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: pts } }] : [] };
   if (map.getSource('route')) map.getSource('route').setData(data);
   else {
-    map.addSource('route', {type: 'geojson', data});
-    map.addLayer({ id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#2B44F0', 'line-wid
+    map.addSource('route', { type: 'geojson', data });
+    map.addLayer({ id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#2B44F0', 'line-width': 4 } });
   }
-  if (!fit) return; // під час руху оновлюється лише лінія; мітки та масштаб змінюються при зміні етапу
+  if (!fit) return; // під час руху оновлюється лише лінія; мітки й масштаб змінюються при зміні етапу
   routeMarkers.forEach(m => m.remove());
   routeMarkers = [];
   const L = state.live;
-  if (! L) return;
+  if (!L) return;
   const st = liveStops(L);
-  if (st.venue) {venueEl = pin('venue', ''); routeMarkers.push(new mapboxgl.Marker({ element: venueEl }).setLngLat(st.venue).addTo(map)); updateVenuePin(); }
+  if (st.venue) { venueEl = pin('venue', ''); routeMarkers.push(new mapboxgl.Marker({ element: venueEl }).setLngLat(st.venue).addTo(map)); updateVenuePin(); }
   st.clients.forEach(c => routeMarkers.push(new mapboxgl.Marker({ element: pin('client', '👤') }).setLngLat(c).addTo(map)));
-  const b = новий mapboxgl.LngLatBounds();
+  const b = new mapboxgl.LngLatBounds();
   pts.forEach(p => b.extend(p));
   map.fitBounds(b, { padding: { top: 120, bottom: 340, left: 60, right: 60 }, maxZoom: 16, duration: 700 });
 }
 
 function viewHome() {
   const burger = svg('<path d="M4 7h16M4 12h16M4 17h16"/>');
-  const target = svg('<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8"/><path d="M12 1.5v3M12 19.5v3M1.5 15h3)
+  const target = svg('<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>');
   const main = state.online
-    ? '<button class="btn round danger" data-act="offline">Увійти офлайн</button>'
-    : '<button class="btn round action-green" data-act="online">Увійти онлайн</button>';
+    ? '<button class="btn round danger" data-act="offline">Вийти офлайн</button>'
+    : '<button class="btn round action-green" data-act="online">Вийти онлайн</button>';
   const dialog = state.dialog
     ? '<div class="scrim"></div><div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt">Ви дійсно бажаєте вийти офлайн?</h2>' +
       '<div class="dbtns"><button data-act="dialog-no">Ні</button><button data-act="offline-yes">Так</button></div></div>'
     : '';
   return '<div class="screen">' +
     '<a class="fab menu" href="#/menu" aria-label="Відкрити меню">' + burger + '</a>' +
-    '<div class="over' + (state.live ? 'top' : '') + '">' + (state.online && !state.live ? '<div class="status tapx" data-act="search-tap"><i class="spin"></i>Пошук замовлень</
-      '<button class="fab' + (isCentered() ? ' on' : '') + 'data-act="locate" aria-label="Показати моє місцезнаходження">' + target + '</button></div>' +
-    (state.live ? liveUI() : '<div class="bottom">' + main + '</div>') + dialog + (state.busy ? '<div class="busy" role="status" aria-label="Зачекайте"><i class="spin"></i></div>' bigDigits();
+    '<div class="over' + (state.live ? ' top' : '') + '">' + (state.online && !state.live ? '<div class="status tapx" data-act="search-tap"><i class="spin"></i>Пошук замовлень</div>' : '<span></span>') +
+      '<button class="fab' + (isCentered() ? ' on' : '') + '" data-act="locate" aria-label="Показати моє місцезнаходження">' + target + '</button></div>' +
+    (state.live ? liveUI() : '<div class="bottom">' + main + '</div>') + dialog + (state.busy ? '<div class="busy" role="status" aria-label="Зачекайте"><i class="spin"></i></div>' : '') + '</div>' + bigDigits();
 }
 
 function viewSetup() {
@@ -602,9 +602,9 @@ function viewSetup() {
     '<li><button class="check' + (c.ok ? '' : ' bad') + '" data-act="check" data-id="' + i + '"><span>' + c.text + '</span>' +
     svg(c.ok ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M6 6l12 12M18 6 6 18"/>') + '</button></li>').join('');
   return topbar('#/', 'Закрити', svg('<path d="M6 6l12 12M18 6 6 18"/>'), 'Перед тим як ви почнете') +
-    '<a class="vrow" href="#/vehicle"><span class="ico">' + v.ico + '</span><span><b>Спосіб доставки</b><small>' + v.label + '</small></span>' + svg('<path d="M9 5 '</a>' +
+    '<a class="vrow" href="#/vehicle"><span class="ico">' + v.ico + '</span><span><b>Спосіб доставки</b><small>' + v.label + '</small></span>' + svg('<path d="M9 5l7 7-7 7"/>') + '</a>' +
     '<h2 class="sec">Перевірте свої налаштування</h2><ul class="checks">' + rows + '</ul>' +
-    '<div class="bar"><button class="btn round action-green" data-act="confirm"' + (allOk ? '' : 'disabled') + '>Підтвердити</button></div>';
+    '<div class="bar"><button class="btn round action-green" data-act="confirm"' + (allOk ? '' : ' disabled') + '>Підтвердити</button></div>';
 }
 
 function viewVehicle() {
@@ -618,22 +618,22 @@ function viewVehicle() {
 const MENU = [
   { id: 'deliveries', label: 'Всі доставки', d: '<path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/>' },
   { id: 'income', label: 'Дохід', d: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>' },
-  { id: 'balance', label: 'Баланс', d: '<path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7 },
+  { id: 'balance', label: 'Баланс', d: '<path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-3v3M16 14h2"/>' },
   { id: 'campaigns', label: 'Кампанії', d: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>' },
   { id: 'inbox', label: 'Вхідні', d: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>' },
   { id: 'stats', label: 'Статистика', d: '<path d="M4 4v16h16"/><path d="M8 15l4-4 3 3 5-6"/>' },
   { id: 'profile', label: 'Профіль', d: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>' },
-  { id: 'settings', label: 'Налаштування', d: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8 },
-  { id: 'help', label: 'Допомога', d: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1.1-1.1-1. },
-  { id: 'invite', label: 'Запросити друзів', d: '<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9C9 0 5zm0 0c3 0 4-5 1-5-2 0-1 5-1 5z"/>' },
-  { id: 'loyalty', label: 'Програма лояльності', d: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6'8 8
+  { id: 'settings', label: 'Налаштування', d: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>' },
+  { id: 'help', label: 'Допомога', d: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>' },
+  { id: 'invite', label: 'Запросити друзів', d: '<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9C9 9 8 4 11 4c2 0 1 5 1 5zm0 0c3 0 4-5 1-5-2 0-1 5-1 5z"/>' },
+  { id: 'loyalty', label: 'Програма лояльності', d: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>' },
   { id: 'about', label: 'Про нас', d: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>' }
 ];
 
-// Профілі: до трьох заготовлених наборів «ім'я, прізвище, телефон». Активний профіль - state.profile
+// Профілі: до трьох заготовлених наборів «ім’я, прізвище, телефон». Активний профіль — state.profile
 const selectProfile = i => { state.active = i; state.profile = state.profiles[i]; };
 const PROFILE_KEY = 'fastcourier.profiles';
-const cleanProfile = q => ({first: String(q.first || ''), last: String(q.last || ''), phone: String(q.phone || '') });
+const cleanProfile = q => ({ first: String(q.first || ''), last: String(q.last || ''), phone: String(q.phone || '') });
 // зберігаємо в localStorage (у try/catch: сховище може бути недоступне)
 function loadProfile() {
   selectProfile(0);
@@ -649,20 +649,20 @@ function loadProfile() {
   } catch (e) { /* сховище недоступне */ }
 }
 function saveProfile() {
-  try { localStorage.setItem(PROFILE_KEY, JSON.stringify({ list: state.profiles, active: state.active }))); } catch (e) { /* ігноруємо */ }
+  try { localStorage.setItem(PROFILE_KEY, JSON.stringify({ list: state.profiles, active: state.active })); } catch (e) { /* ігноруємо */ }
 }
 // беремо значення з полів форми; false, якщо дані некоректні
 function submitProfile() {
   const val = n => document.querySelector('.pform [name="' + n + '"]').value.trim();
-  const first = val (first), last = val (last), phone = val (phone);
-  if (!first || !last) { toast('Вкажіть ім'я та прізвище'); return false; }
+  const first = val('first'), last = val('last'), phone = val('phone');
+  if (!first || !last) { toast('Вкажіть ім’я та прізвище'); return false; }
   if (phone.replace(/\D/g, '').length < 10) { toast('Вкажіть коректний номер телефону'); return false; }
   if (state.adding && state.profiles.length >= 3) { toast('Можна мати до 3 профілів'); return false; }
   if (state.adding) {
-    state.profiles.push({first, last, phone});
+    state.profiles.push({ first, last, phone });
     selectProfile(state.profiles.length - 1);
   } else {
-    Object.assign(state.profile, {first, last, phone});
+    Object.assign(state.profile, { first, last, phone });
   }
   state.editing = false;
   state.adding = false;
@@ -681,27 +681,27 @@ function deleteProfile() {
 function viewMenu(animate) {
   const v = VEHICLES.find(x => x.id === state.vehicle);
   const rows = MENU.map(m => {
-    const inner = '<span class="mi">' + svg(md) + '</span><span>' + m.label + '</span>' + svg('<path d="M9 5l7 7-7 7"/>');
+    const inner = '<span class="mi">' + svg(m.d) + '</span><span>' + m.label + '</span>' + svg('<path d="M9 5l7 7-7 7"/>');
     return '<li>' + (LINKS[m.id]
       ? '<a class="mrow" href="' + LINKS[m.id] + '">' + inner + '</a>'
       : '<button class="mrow" data-act="soon">' + inner + '</button>') + '</li>';
   }).join('');
   const adding = state.adding;
-  const p = adding? { first: '', last: '', phone: '' } : state.profile;
+  const p = adding ? { first: '', last: '', phone: '' } : state.profile;
   const initials = q => ((q.first[0] || '') + (q.last[0] || '')).toUpperCase();
   const circles = state.profiles.map((q, i) =>
-    '<button class="pcircle" data-act="pick" data-id="' + i + '" '</button>').join('') +
+    '<button class="pcircle" data-act="pick" data-id="' + i + '" aria-pressed="' + (!adding && i === state.active) + '" aria-label="Профіль ' + esc(q.first + ' ' + q.last) + '">' + esc(initials(q)) + '</button>').join('') +
     (state.profiles.length < 3 ? '<button class="pcircle add" data-act="add-profile" aria-pressed="' + adding + '" aria-label="Додати профіль">+</button>' : '');
   const who = state.editing
     ? '<div class="pform"><div class="pcircles">' + circles + '</div>' +
-      '<label>Ім'я<input name="first" value="' + esc(p.first) + '" maxlength="30" autocomplete="given-name"></label>' +
-      '<label>Фамилия<input name="last" value="' + esc(p.last) + '" maxlength="30" autocomplete="family-name"></label>' +
+      '<label>Ім’я<input name="first" value="' + esc(p.first) + '" maxlength="30" autocomplete="given-name"></label>' +
+      '<label>Прізвище<input name="last" value="' + esc(p.last) + '" maxlength="30" autocomplete="family-name"></label>' +
       '<label>Телефон<input name="phone" type="tel" inputmode="tel" value="' + esc(p.phone) + '" maxlength="20" autocomplete="tel"></label>' +
       '<div class="pbtns"><button class="btn ghost" data-act="edit-cancel">Скасувати</button><button class="btn" data-act="edit-save">Зберегти</button></div>' +
-      (!adding && state.profiles.length > 1 ? '<button class="pdel" data-act="del-profile">Удалити профіль</button>' : '') + '</div>'
+      (!adding && state.profiles.length > 1 ? '<button class="pdel" data-act="del-profile">Видалити профіль</button>' : '') + '</div>'
     : '<button class="who" data-act="edit-profile" aria-label="Редагувати профіль"><span class="avatar" aria-hidden="true">' + v.ico + '</span>' +
       '<span class="wtxt"><b>' + esc(p.first + ' ' + p.last) + '</b><small>' + esc(p.phone) + '</small></span></button>';
-  return '<div class="sheet' + (animate ? ' rise' : '') + '" role="dialog" aria-modal="true" aria-label="Головне меню"><a class="tbb" href="#/" aria-label="Закрити">' 12M18 6 6 18"/>') + '</a>' +
+  return '<div class="sheet' + (animate ? ' rise' : '') + '" role="dialog" aria-modal="true" aria-label="Головне меню"><a class="tbb" href="#/" aria-label="Закрити">' + svg('<path d="M6 6l12 12M18 6 6 18"/>') + '</a>' +
     who +
     '<ul class="checks">' + rows + '</ul></div>';
 }
@@ -714,16 +714,16 @@ const LOCATIONS = [
   { id: 'keltsia', name: 'Келецька', venue: "McDonald's Келецька", addr: 'м. Вінниця, Келецька, 78-В', at: [28.412670, 49.226340] },
   { id: 'khmelnytske', name: 'Хмельницьке', venue: "McDonald's Хмельницьке шосе", addr: 'м.Вінниця, вул. Хмельницьке шосе, 114-К', at: [28.404640, 49.237940] }
 ];
-// де зараз кур'єр: реальна позиція, а поки її немає — центр міста
-const here = () => state.pos | CITY;
+// де зараз курʼєр: реальна позиція, а поки її немає — центр міста
+const here = () => state.pos || CITY;
 
 function viewSettings() {
   const opts = LOCATIONS.map(l =>
-    '<li><label class="opt"><span class="grow">' + l.name + '</span><input type="radio" name="location" value="' + l.id + '"' + (state.location === l.id ? ' checked' :' '></label></li>').join('');
-  const types = [['single', 'Одинарне'], ['double', 'Підвійне']].map(([id, label]) =>
-    '<li><label class="opt"><span class="grow">' + label + '</span><input type="radio" name="otype" value="' + id + '"' + (state.orderType === id ? ' checked' : '') '></label></li>').join('');
+    '<li><label class="opt"><span class="grow">' + l.name + '</span><input type="radio" name="location" value="' + l.id + '"' + (state.location === l.id ? ' checked' : '') + '></label></li>').join('');
+  const types = [['single', 'Одинарне'], ['double', 'Подвійне']].map(([id, label]) =>
+    '<li><label class="opt"><span class="grow">' + label + '</span><input type="radio" name="otype" value="' + id + '"' + (state.orderType === id ? ' checked' : '') + '></label></li>').join('');
   const input = (d, field, attrs, value) =>
-    '<input type="number" ' + attrs + ' value="' + value + '" data-day="' + d.key + '" data-field="' + field + '" aria-label="' + (field === 'count' ) + 'Замовлення' : 'Заробити fmtShort(d.date) + ''>>';
+    '<input type="number" ' + attrs + ' value="' + value + '" data-day="' + d.key + '" data-field="' + field + '" aria-label="' + (field === 'count' ? 'Замовлень' : 'Заробіток') + ', ' + fmtShort(d.date) + '">';
   const rows = buildDays().map(d =>
     '<li class="dayrow"><span>' + fmtShort(d.date) + '</span>' +
     input(d, 'count', 'inputmode="numeric" min="0" max="30" step="1"', d.count) +
@@ -736,28 +736,28 @@ function viewSettings() {
 // попередній маршрут: меню випливає знизу лише при відкритті з карти, а не при поверненні з налаштувань
 let prevHash = null;
 
-/* ---------- Доставка, готівка, борг (демонстраційні дані) ---------- */
-const LINKS = { deliveries: '#/deliveries', settings: '#/settings'};
-const fmtMoney2 = n => new Intl.NumberFormat('uk-UA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + '₴';
-const fmtDate = d => d.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*р\.$/, '') + 'р.';
-const fmtShort = d => d.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long'});
+/* ---------- Доставки, готівка, борг (демонстраційні дані) ---------- */
+const LINKS = { deliveries: '#/deliveries', settings: '#/settings' };
+const fmtMoney2 = n => new Intl.NumberFormat('uk-UA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + ' ₴';
+const fmtDate = d => d.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*р\.$/, '') + ' р.';
+const fmtShort = d => d.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' });
 const pad2 = n => String(n).padStart(2, '0');
 const fmtDM = d => pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1);
 const fmtHM = m => pad2(Math.floor(m / 60)) + ':' + pad2(m % 60);
 const parseMoney = s => {
   const n = parseFloat(String(s).replace(/\s/g, '').replace(',', '.'));
-  return Number.isFinite(n) && n >= 0 && n <= 99999 ? Math.round(n * 100) / 100: null;
+  return Number.isFinite(n) && n >= 0 && n <= 99999 ? Math.round(n * 100) / 100 : null;
 };
-// детермінований генератор випадкових чисел: одна та сама дата дає ті самі замовлення
+// детермінований генератор випадкових чисел: одна й та сама дата дає ті самі замовлення
 const rng = seed => () => {
-  seed | = 0; seed = seed + 0x6D2B79F5 | 0;
+  seed |= 0; seed = seed + 0x6D2B79F5 | 0;
   let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
   return ((t ^ t >>> 14) >>> 0) / 4294967296;
 };
 // чотири заклади з пресетів: історія доставок генерується з них; показується лише назва (venue) без адреси (addr)
 const VENUES = LOCATIONS.map(l => l.venue);
-const DAY_OFFSETS = [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 15]; // 12 днів із природними перепустками
+const DAY_OFFSETS = [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 15]; // 12 днів із природними пропусками
 const dayKey = d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
 
 const FINANCE_KEY = 'fastcourier.finance';
@@ -773,40 +773,40 @@ function saveFinance() {
   try { localStorage.setItem(FINANCE_KEY, JSON.stringify(state.finance)); } catch (e) { /* ігноруємо */ }
 }
 
-// дні історії: кількість замовлень і сума за замовчуванням генеруються, правки з «Налаштувань» накладаються згори
+// дні історії: кількість замовлень і сума за замовчуванням генеруються, правки з «Налаштувань» накладаються зверху
 function buildDays() {
-  const base = новий Date();
+  const base = new Date();
   base.setHours(12, 0, 0, 0);
   return DAY_OFFSETS.map(off => {
-    const date = New Date (base);
+    const date = new Date(base);
     date.setDate(base.getDate() - off);
     const key = dayKey(date), seed = Number(key.replace(/-/g, ''));
-    const r = rng (seed);
+    const r = rng(seed);
     const count0 = 2 + Math.floor(r() * 8);
     const total0 = Math.round(count0 * (62 + r() * 40) * 100) / 100;
-    const ov=state.finance.days[key] || {};
-    return {off, key, date, seed, count: ov.count ?? count0, total: ov.total ?? total0};
+    const ov = state.finance.days[key] || {};
+    return { off, key, date, seed, count: ov.count ?? count0, total: ov.total ?? total0 };
   });
 }
 // замовлення дня: суми підганяються так, щоб у сумі дати рівно total
 function dayOrders(day) {
-  const r = rng (day.seed * 7 + 1), n ​​= day.count;
+  const r = rng(day.seed * 7 + 1), n = day.count;
   const w = Array.from({ length: n }, () => 0.6 + r());
   const sw = w.reduce((a, b) => a + b, 0);
   const cents = Math.round(day.total * 100);
   let left = cents;
   const amounts = w.map((x, i) => {
-    const c = i === n - 1? left : Math.round(cents * x / sw);
+    const c = i === n - 1 ? left : Math.round(cents * x / sw);
     left -= c;
-    return c/100;
+    return c / 100;
   });
-  // година замовлень: з 12:00 до 23:00, рівномірно з «живим» розкидом та проміжком не менше 12 хвилин
+  // час замовлень: з 12:00 до 23:00, рівномірно з «живим» розкидом і проміжком не менше 12 хвилин
   const now = new Date(), start = 12 * 60, limit = 23 * 60 - 1;
-  const end = day.off === 0? Math.min(Math.max(now.getHours() * 60 + now.getMinutes(), start + 12 * n), limit) : limit;
-  const slot = (end - start) / Math.max (n, 1);
+  const end = day.off === 0 ? Math.min(Math.max(now.getHours() * 60 + now.getMinutes(), start + 12 * n), limit) : limit;
+  const slot = (end - start) / Math.max(n, 1);
   const asc = [];
   for (let i = 0; i < n; i++) {
-    const t = Math.round (start + slot * (i + 0.15 + r () * 0.7));
+    const t = Math.round(start + slot * (i + 0.15 + r() * 0.7));
     asc.push(Math.min(end, Math.max(t, i ? asc[i - 1] + 12 : start)));
   }
   const times = asc.reverse();
@@ -840,64 +840,64 @@ function viewDeliveries() {
   const days = buildDays().map(d => {
     const real = state.finance.done
       .filter(o => dayKey(new Date(o.ts)) === d.key)
-      .map(o => { const t = new Date(o.ts); return { venue: String(o.venue).split(', ')[0], amount: o.amount, code: o.code, minutes: t.getHours() * 60 + t.getMinutes()
-      . sort ((a, b) => b. хвилини - a. хвилини);
-    const orders = real.concat(dayOrders(d)); // виконані в застосунку замовлення стояти першими
+      .map(o => { const t = new Date(o.ts); return { venue: String(o.venue).split(', ')[0], amount: o.amount, code: o.code, minutes: t.getHours() * 60 + t.getMinutes() }; })
+      .sort((a, b) => b.minutes - a.minutes);
+    const orders = real.concat(dayOrders(d)); // виконані в застосунку замовлення стоять першими
     const rows = orders.map(o =>
-      '<li class="ord"><div>' + esc(o.venue) + '<small>' + fmtDM(d.date) + ', ' + fmtHM(o.minutes) + ', ' + o.code + '</small></div><span>' + fmtMoney '</span></li>').join('');
+      '<li class="ord"><div>' + esc(o.venue) + '<small>' + fmtDM(d.date) + ', ' + fmtHM(o.minutes) + ', ' + o.code + '</small></div><span>' + fmtMoney2(o.amount) + '</span></li>').join('');
     const total = (d.count ? d.total : 0) + real.reduce((sum, o) => sum + o.amount, 0);
     return '<section class="day"><div class="dayhead"><h2>' + fmtDate(d.date) + '</h2><b>' + fmtMoney2(total) + '</b></div>' +
       '<p class="cnt">Доставок: ' + orders.length + '</p><ul class="ords">' + rows + '</ul></section>';
   }).join('');
   return topbar('#/menu', 'Назад', ARROW, 'Всі доставки') +
     '<div class="sums"><div class="sumcard"><span><small>Баланс</small><b>' + (cash > 0 ? '-' : '') + fmtMoney2(cash) + '</b></span></div>' +
-    '<a class="sumcard" href="#/cash"><span><small>Готівка</small><b>' + fmtMoney2(cash) + '</b></span>' + svg('<path d="M9 5l7 7-7 7"/>') + '</
+    '<a class="sumcard" href="#/cash"><span><small>Готівка</small><b>' + fmtMoney2(cash) + '</b></span>' + svg('<path d="M9 5l7 7-7 7"/>') + '</a></div>' +
     (cash > 0 ? '<a class="btn round danger" href="#/pay">Сплатити борг</a>' : '<button class="btn round danger" disabled>Сплатити борг</button>') +
     days;
 }
 
 function viewCash() {
   return topbar('#/deliveries', 'Назад', ARROW, 'Готівка') +
-    '<div class="cashbox"><p>Вкажіть суму готівки, яка зараз у вас</p><label class="cashin"><input id="cash" inputmode="decimal" aria-label="Сума готівки" value="' + String(state.financeca'.' '"><span>₴</span></label></div>' +
+    '<div class="cashbox"><p>Вкажіть суму готівки, яка зараз у вас</p><label class="cashin"><input id="cash" inputmode="decimal" aria-label="Сума готівки" value="' + String(state.finance.cash).replace('.', ',') + '"><span>₴</span></label></div>' +
     '<div class="bar col"><p class="notice">Змінюйте цю суму лише за потреби: від неї залежить ваш баланс.</p><button class="btn round" data-act="cash-done">Готово</button></div>';
 }
 
 function viewPay() {
   const amount = state.finance.cash;
   const method = (id, ico, label) =>
-    '<li><label class="opt"><span class="ico">' + ico + '</span><span>' + label + '</span><input type="radio" name="pay" value="' + id + '"' + (state.payMethod === ' '></label></li>';
+    '<li><label class="opt"><span class="ico">' + ico + '</span><span>' + label + '</span><input type="radio" name="pay" value="' + id + '"' + (state.payMethod === id ? ' checked' : '') + '></label></li>';
   return '<a class="tbb" href="#/deliveries" aria-label="Закрити">' + svg('<path d="M6 6l12 12M18 6 6 18"/>') + '</a>' +
     '<h1 class="big">Оберіть спосіб оплати</h1>' +
     '<p class="info">Платіж може відобразитися на балансі протягом 2 днів.</p>' +
     '<ul class="opts">' + method('terminal', '💳', 'Термінал FastPay') + method('partner', '🏪', 'Каса партнера') +
-    '<li><button class="opt" data-act="add-card"><span class="ico">+</span><span>Додати нову картку</span>' + svg('<path d="M9 5l7 7-7 7"/>') + '</button></li>
-    '<div class="bar"><button class="btn round" data-act="pay-now"' + (!state.payMethod || amount <= 0 ? ' disabled' : '') + '>Сплатити ' + fmtMoney2(amount) + '</button</
+    '<li><button class="opt" data-act="add-card"><span class="ico">+</span><span>Додати нову картку</span>' + svg('<path d="M9 5l7 7-7 7"/>') + '</button></li></ul>' +
+    '<div class="bar"><button class="btn round" data-act="pay-now"' + (!state.payMethod || amount <= 0 ? ' disabled' : '') + '>Сплатити ' + fmtMoney2(amount) + '</button></div>';
 }
 
 /* ---------- Нове замовлення: від пропозиції до «Доставлено» (вигадані дані) ---------- */
-const CLIENTS = ['Інна К.', 'Максим Т.', 'Олена Д.', 'Артем Л.', 'Софія Р.', 'Деніс Ж.'];
+const CLIENTS = ['Інна К.', 'Максим Т.', 'Олена Д.', 'Артем Л.', 'Софія Р.', 'Денис Ж.'];
 const CLIENT_STREETS = ['вул. Лісова', 'вул. Озерна', 'просп. Миру', 'вул. Паркова', 'вул. Зарічна'];
-const DISHES = ['Бургер "Класик"', 'Картопля фрі', 'Соус сирний', 'Кола 0,5 л', 'Рол "Філадельфія"', 'Суп місо', 'Піца "Маргарита"', 'Чізкейк', '3';
-const MAX_KM = { single: 1.0, double: 2.0 }; // найдальший шлях: заклад → клієнт (одинарне) та заклад → клієнт → інший клієнт (подвійне)
+const DISHES = ['Бургер «Класик»', 'Картопля фрі', 'Соус сирний', 'Кола 0,5 л', 'Рол «Філадельфія»', 'Суп місо', 'Піца «Маргарита»', 'Чізкейк', 'Лате 0,3 л'];
+const MAX_KM = { single: 1.0, double: 2.0 }; // найдальший шлях: заклад → клієнт (одинарне) і заклад → клієнт → другий клієнт (подвійне)
 const MIN_PER_KM = { foot: 12, bike: 4, ebike: 3.2, scooter: 3, moto: 2.4, car: 2.6 }; // хвилин на 1 км залежно від способу доставки
 let slBlock = 0;
-const taps = {}; // година останнього торкання за ключем: подвійне торкання = два торкання швидше ніж за 0,4 с
+const taps = {}; // час останнього дотику за ключем: подвійний дотик = два дотики швидше ніж за 0,4 с
 const dbl = key => { const t = Date.now(); if (t - (taps[key] || 0) < 400) { taps[key] = 0; return true; } taps[key] = t; return false; };
-const pick = a => a [Math.floor(Math.random() * a.length)];
+const pick = a => a[Math.floor(Math.random() * a.length)];
 const rnd = (a, b) => a + Math.random() * (b - a);
 const kmBetween = (a, b) => Math.hypot((a[0] - b[0]) * 111.32 * Math.cos(a[1] * Math.PI / 180), (a[1] - b[1]) * 110.57);
 const shift = (p, km) => {
   const ang = Math.random() * 2 * Math.PI;
-  return [p [0] + Math.cos (ang) * km / (111.32 * Math. cos (p [1] * Math.PI / 180)), p [1] + Math. sin (ang) * km / 110.57];
+  return [p[0] + Math.cos(ang) * km / (111.32 * Math.cos(p[1] * Math.PI / 180)), p[1] + Math.sin(ang) * km / 110.57];
 };
-// година до приготування замовлення дорівнює дорозі до закладу; відлік іде від моменту прийняття
+// час до приготування замовлення дорівнює дорозі до закладу; відлік іде від моменту прийняття
 const minsLeft = L => {
   if (L.acceptedAt == null) return L.toVenue;
   const rem = L.toVenue - (Date.now() - L.acceptedAt) / 60000;
-  return rem > 0? Math.ceil(rem) : Math.trunc(rem); // після нуля відлік йде в мінус: на скільки фактично запізнюється замовлення
+  return rem > 0 ? Math.ceil(rem) : Math.trunc(rem); // після нуля відлік іде в мінус: на скільки фактично запізнюється замовлення
 };
-const fmtMin = n => (n < 0 ? '−' + -n : n) + 'хв';
-// раз на 20 з оновлюємо відлік («Прибуде за N хв» і мітка закладу) без перемальовування екрану
+const fmtMin = n => (n < 0 ? '−' + -n : n) + ' хв';
+// раз на 20 с оновлюємо відлік («Прибуде за N хв» і мітка закладу) без перемальовування екрана
 function tickPrep() {
   const L = state.live;
   if (!L || !['to_venue', 'at_venue'].includes(L.phase) || L.ready) return;
@@ -921,49 +921,49 @@ function loadPrefs() {
 function savePrefs() {
   try { localStorage.setItem(PREFS_KEY, JSON.stringify({ orderType: state.orderType, location: state.location })); } catch (e) { /* ігноруємо */ }
 }
-// інший клієнт підвійного замовлення: заклад той самий, їдемо спочатку до першого клієнта, потім до іншого
+// другий клієнт подвійного замовлення: заклад той самий, їдемо спочатку до першого клієнта, потім до другого
 function makeSecond(from, mpk, maxKm) {
-  const at = shift(from, rnd(0.3, maxKm)), km = kmBetween(from, at); // інший клієнт не далі за maxKm від першого
+  const at = shift(from, rnd(0.3, maxKm)), km = kmBetween(from, at); // другий клієнт не далі за maxKm від першого
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789'.split('');
   return {
     client: pick(CLIENTS), code: '#' + Array.from({ length: 5 }, () => pick(chars)).join(''),
-    dest: { address: pick(CLIENT_STREETS) + ', ' + Math.floor(rnd(1, 90)), at, instr: 'Зустрінемося біля дверей', note: 'Залиште біля дверей', landmark: 'багатоквартирний будинок', entrance: Math. Math.floor(rnd(1, 10)) },
+    dest: { address: pick(CLIENT_STREETS) + ', ' + Math.floor(rnd(1, 90)), at, instr: 'Зустрінемося біля дверей', note: 'Залиште біля дверей', landmark: 'багатоквартирний будинок', entrance: Math.floor(rnd(1, 5)), floor: Math.floor(rnd(1, 10)) },
     items: DISHES.slice().sort(() => Math.random() - 0.5).slice(0, 2),
     toClient: Math.max(2, Math.round(km * mpk)),
     fee: Math.round((26 + km * 14 + rnd(0, 14)) * 100) / 100
   };
 }
-// що показувати на карті на поточному етапі: чи заклад ще попереду і які клієнти залишилися
+// що показувати на карті на поточному етапі: чи заклад ще попереду і які клієнти залишились
 function liveStops(L) {
-  const p = L. phase, c2 = L. second? [L.second.dest.at]: [];
+  const p = L.phase, c2 = L.second ? [L.second.dest.at] : [];
   if (p === 'to_client2' || p === 'at_client2') return { venue: null, clients: c2 };
-  if (p === 'to_client' || p === 'at_client') return { venue: null, clients: [L.dest.at, ...c2]};
-  return { venue: L.venue.at, clients: [L.dest.at, ... c2]};
+  if (p === 'to_client' || p === 'at_client') return { venue: null, clients: [L.dest.at, ...c2] };
+  return { venue: L.venue.at, clients: [L.dest.at, ...c2] };
 }
-const curOf = L => (L.phase === 'to_client2' || L.phase === 'at_client2') ? L.second: L;
+const curOf = L => (L.phase === 'to_client2' || L.phase === 'at_client2') ? L.second : L;
 const itemsFor = L => ['to_client', 'at_client', 'to_client2', 'at_client2'].includes(L.phase) ? curOf(L).items : L.items.concat(L.second ? L.second.items : []);
 function recordDelivery(c, L = state.live) {
-  state.finance.done.push({ ts: Date.now(), code: c.code, venue: L.venue.name, amount: c.fee});
+  state.finance.done.push({ ts: Date.now(), code: c.code, venue: L.venue.name, amount: c.fee });
   saveFinance();
 }
-const locLL = l => l.at | [l.lng, l.lat]; // у версії Mapbox координати лежать в at, на схемі в lng/lat
+const locLL = l => l.at || [l.lng, l.lat]; // у версії з Mapbox координати лежать в at, на схемі в lng/lat
 function newOrder() {
   const loc = LOCATIONS.find(l => l.id === state.location) || LOCATIONS[1];
   const twin = state.orderType === 'double';
-  const leg1 = rnd (0.4, twin? 0.9: MAX_KM.single); // відстань заклад → перший клієнт
-  const from = hereLL(), venueAt = locLL(loc), destAt = shift(venueAt, leg1); // Заклад = вібраний пункт
+  const leg1 = rnd(0.4, twin ? 0.9 : MAX_KM.single); // відстань заклад → перший клієнт
+  const from = hereLL(), venueAt = locLL(loc), destAt = shift(venueAt, leg1); // заклад = вибраний пункт
   const k1 = kmBetween(from, venueAt), k2 = kmBetween(venueAt, destAt), mpk = MIN_PER_KM[state.vehicle] || 4;
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789'.split('');
   return {
     code: '#' + Array.from({ length: 5 }, () => pick(chars)).join(''),
     client: pick(CLIENTS),
     venue: { name: loc.venue, address: loc.addr, at: venueAt },
-    dest: { address: pick(CLIENT_STREETS) + ', ' + Math.floor(rnd(1, 90)), at: destAt, instr: 'Зустрінемося біля дверей', note: 'Залиште біля дверей', landmark: 'багатоквартирний будинок', entran. floor: Math.floor(rnd(1, 10)) },
+    dest: { address: pick(CLIENT_STREETS) + ', ' + Math.floor(rnd(1, 90)), at: destAt, instr: 'Зустрінемося біля дверей', note: 'Залиште біля дверей', landmark: 'багатоквартирний будинок', entrance: Math.floor(rnd(1, 5)), floor: Math.floor(rnd(1, 10)) },
     items: DISHES.slice().sort(() => Math.random() - 0.5).slice(0, 3),
     toVenue: Math.max(2, Math.round(k1 * mpk)), toClient: Math.max(2, Math.round(k2 * mpk)),
     fee: Math.round((38 + (k1 + k2) * 14 + rnd(0, 20)) * 100) / 100,
     phase: 'offer', ready: false, revealed: false,
-    second: twin? makeSecond(destAt, mpk, Math.min(1.0, MAX_KM.double - leg1)) : null
+    second: twin ? makeSecond(destAt, mpk, Math.min(1.0, MAX_KM.double - leg1)) : null
   };
 }
 function setLive(L) {
@@ -971,12 +971,12 @@ function setLive(L) {
   syncRoute();
   renderLive();
 }
-// тест: пропозиція замовлення приходити лише після підвійного натискання на «Пошук замовлень», без таймерів
+// тест: пропозиція замовлення приходить лише після подвійного дотику на «Пошук замовлень», без таймерів
 function requestOffer() {
-  if (!state.online ||state.live) return;
+  if (!state.online || state.live) return;
   setLive(newOrder());
 }
-// тест: замовлення стає готовим лише після підвійного натискання на «Замовлення готується»
+// тест: замовлення стає готовим лише після подвійного дотику на «Замовлення готується»
 function markReady() {
   const L = state.live;
   if (!L || L.ready || !['to_venue', 'at_venue'].includes(L.phase)) return;
@@ -991,14 +991,14 @@ function decline() {
 // наступний крок: пропозиція → до закладу → у закладі → до клієнта → у клієнта → виконано
 function liveNext() {
   const L = state.live;
-  if (! L | | state.busy) return;
+  if (!L || state.busy) return;
   state.orderEdit = false;
   if (L.phase === 'offer') { L.phase = 'to_venue'; L.acceptedAt = Date.now(); toast('Замовлення прийнято'); }
   else if (L.phase === 'to_venue') {
-    L.phase = 'at_venue'; L.revealed = true; // ім'я клієнта та номер відкриваються, коли кур'єр на місці
+    L.phase = 'at_venue'; L.revealed = true; // ім’я клієнта й номер відкриваються, коли курʼєр на місці
   }
   else if (L.phase === 'at_venue' && L.ready) {
-    // підтвердження «Видано» триває кілька секунд: крутилка в центрі й легке світло завуальовування екрану
+    // підтвердження «Видано» триває кілька секунд: крутилка в центрі й легке світле завуальовування екрана
     state.busy = true;
     renderLive();
     setTimeout(() => {
@@ -1011,7 +1011,7 @@ function liveNext() {
   else if (L.phase === 'to_client') L.phase = 'at_client';
   else if (L.phase === 'at_client') {
     if (!L.second) return finishOrder();
-    recordDelivery(L); // перше замовлення віддано, їдемо до іншого клієнта
+    recordDelivery(L); // перше замовлення віддано, їдемо до другого клієнта
     L.phase = 'to_client2'; state.expanded = false;
   }
   else if (L.phase === 'to_client2') L.phase = 'at_client2';
@@ -1036,44 +1036,44 @@ function itemsModal(L) {
   return '<div class="scrim"></div><div class="isheet" role="alertdialog" aria-modal="true" aria-label="Деталі замовлення"><div class="ihead"><h2>Деталі замовлення</h2>' +
     '<button class="tbb" data-act="items-close" aria-label="Закрити">' + svg('<path d="M6 6l12 12M18 6 6 18"/>') + '</button></div>' +
     '<ul class="ilist">' + itemsFor(L).map(n => '<li>1 × ' + esc(n) + '</li>').join('') + '</ul>' +
-    '<button class="btn ghost round" data-act="report">Сповістити про проблему</button></div>';
+    '<button class="btn ghost round" data-act="report">Повідомити про проблему</button></div>';
 }
 
 function liveUI() {
-  const L=state.live, S=L.second;
+  const L = state.live, S = L.second;
   if (L.phase === 'offer') {
-    const rows = '<div class="orow"><span class="oi">👤</span><div><small>~' + L.toClient + 'хв</small></div></div>' +
+    const rows = '<div class="orow"><span class="oi">👤</span><div><small>~' + L.toClient + ' хв</small></div></div>' +
       (S ? '<div class="orow"><span class="oi">👤</span><div><small>~' + S.toClient + ' хв</small></div></div>' : '');
     return '<button class="decline" data-act="decline">Відхилити</button>' +
       '<div class="ocard">' + (S ? '<span class="chip2 ok">Подвійне замовлення</span>' : '') +
-      '<div class="orow"><span class="oi">🍴</span><div><b>' + esc(L.venue.name) + '</b><span>' + esc(L.venue.address) + '</span><small>~' + L.toVenue +
-      '<button class="btn round action-green" data-act="accept">' + (L.toVenue + L.toClient + (S ? S.toClient : 0)) + ' хв, ' + fmtMoney2(L.fee + (S ? S.fee : 0)) +
+      '<div class="orow"><span class="oi">🍴</span><div><b>' + esc(L.venue.name) + '</b><span>' + esc(L.venue.address) + '</span><small>~' + L.toVenue + ' хв</small></div></div>' + rows +
+      '<button class="btn round action-green" data-act="accept">' + (L.toVenue + L.toClient + (S ? S.toClient : 0)) + ' хв, ' + fmtMoney2(L.fee + (S ? S.fee : 0)) + '</button></div>';
   }
   const toClient = ['to_client', 'at_client', 'to_client2', 'at_client2'].includes(L.phase);
-  const cur = curOf (L);
-  const whoOf = c => '<b>' + (L.revealed ? esc(c.client) + ' + esc(c.code) : '***** *****') + '</b>';
+  const cur = curOf(L);
+  const whoOf = c => '<b>' + (L.revealed ? esc(c.client) + ' ' + esc(c.code) : '***** *****') + '</b>';
   const who = whoOf(L) + (S ? whoOf(S) : '');
   const chips = toClient
-    ? '<span class="chip2">Доставлено через <b>' + cur.toClient + 'хв</b></span>'
-    : '<span class="chip2' + (L.ready ? ' ok' : ' tapx') + '"' + (L.ready ? '' : ' data-act="ready-tap"') + '>' + (L.ready ? 'замовлення готове до отримання' :''
-      (L.phase === 'to_venue' ? '<span class="chip2">Прибудете за <b data-eta>' + fmtMin(minsLeft(L)) + '</b></span>' : '<span class="chip2 ok">На місці</span>');
-  const items = '<div class="orow2">Товары (' + itemsFor(L).length + ')<button class="lnk" data-act="items-open">Переглянути' + chev + '</button></div>';
+    ? '<span class="chip2">Доставлено через <b>' + cur.toClient + ' хв</b></span>'
+    : '<span class="chip2' + (L.ready ? ' ok' : ' tapx') + '"' + (L.ready ? '' : ' data-act="ready-tap"') + '>' + (L.ready ? 'Замовлення готове до отримання' : 'Замовлення готується') + '</span>' +
+      (L.phase === 'to_venue' ? '<span class="chip2">Прибуде за <b data-eta>' + fmtMin(minsLeft(L)) + '</b></span>' : '<span class="chip2 ok">На місці</span>');
+  const items = '<div class="orow2">Товари (' + itemsFor(L).length + ')<button class="lnk" data-act="items-open">Переглянути' + chev + '</button></div>';
   const help = '<div class="hcard"><b>Проблеми з доставкою?</b><button class="lnk2" data-act="help">Отримати допомогу' + chev + '</button></div>';
   const canEdit = L.phase === 'at_venue' && L.ready; // тимчасово, для тестування
-  const field = (c, sfx) => '<label>Ім'я клієнта<input name="oname' + sfx + '" value="' + esc(c.client) + '" maxlength="30"></label>' +
+  const field = (c, sfx) => '<label>Ім’я клієнта<input name="oname' + sfx + '" value="' + esc(c.client) + '" maxlength="30"></label>' +
     '<label>Номер замовлення<input name="ocode' + sfx + '" value="' + esc(c.code.slice(1)) + '" maxlength="8" autocapitalize="characters"></label>';
   const editForm = '<div class="pform">' + field(L, '') + (S ? field(S, '2') : '') +
     '<div class="pbtns"><button class="btn ghost" data-act="order-cancel">Скасувати</button><button class="btn" data-act="order-save">Зберегти</button></div></div>';
-  const whoBlock = canEdit && state.orderEdit ? editForm: canEdit? who.replace(/<b>/g, '<b class="tapx" data-act="order-tap">') : who; // подвійне торкання на номері відкриває правку
+  const whoBlock = canEdit && state.orderEdit ? editForm : canEdit ? who.replace(/<b>/g, '<b class="tapx" data-act="order-tap">') : who; // подвійний дотик на номері відкриває правку
   let head, details;
   if (!toClient) {
     head = '<b>' + esc(L.venue.name) + '</b><span>' + esc(L.venue.address) + '</span>';
-    details = '<button class="lnk call" data-act="call">Подзвонити</button><div class="blk"><div>Готові замовлення: ' + (L.ready ? (S ? 2 : 1) : 0) + '</div>' + whoBlock + items +'
+    details = '<button class="lnk call" data-act="call">Подзвонити</button><div class="blk"><div>Готові замовлення: ' + (L.ready ? (S ? 2 : 1) : 0) + '</div>' + whoBlock + items + '</div>' + help;
   } else {
     const d = cur.dest;
     head = whoOf(cur) + '<span>' + esc(d.address) + '</span>';
-    details = '<div class="blk">' + whoOf(cur) + items + '</div><dl class="info2"><dt>Адреси</dt><dd>' + esc(d.address) + '</dd><dt>Інструкції</dt><dd>' + esc
-      '</dd><dt>Примітка</dt><dd>' + esc(d.note) + '</dd><dt>Ориентир</dt><dd>' + esc(d.landmark) + '</dd><dt>Під'їзд</dt><dd>' + d.entrance + ' + d.floor + '</dd></dl>' +
+    details = '<div class="blk">' + whoOf(cur) + items + '</div><dl class="info2"><dt>Адреса</dt><dd>' + esc(d.address) + '</dd><dt>Інструкції</dt><dd>' + esc(d.instr) +
+      '</dd><dt>Примітка</dt><dd>' + esc(d.note) + '</dd><dt>Орієнтир</dt><dd>' + esc(d.landmark) + '</dd><dt>Під’їзд</dt><dd>' + d.entrance + '</dd><dt>Поверх</dt><dd>' + d.floor + '</dd></dl>' +
       '<div class="calls"><button data-act="call"><span>📞</span>Подзвонити</button><button data-act="chat"><span>💬</span>Чат</button></div>' + help;
   }
   let foot;
@@ -1081,36 +1081,52 @@ function liveUI() {
   else if (L.phase === 'at_venue') foot = L.ready ? slider('Видано') : '<p class="wait"><i class="spin"></i>Зачекайте, поки замовлення буде готове</p>';
   else foot = slider(L.phase === 'to_client' || L.phase === 'to_client2' ? 'На місці' : 'Доставлено');
   return '<div class="osheet' + (state.expanded ? ' exp' : '') + '"><button class="grab" data-act="sheet-toggle" aria-label="Розгорнути або згорнути картку замовлення"></button>' +
-    '<div class="osum" data-act="sheet-toggle"><div class="chips">' + chips + '</div>' + head + '</div><div class="odet">' + details + '</div><div class="ofoot">' + foot + '</div>
+    '<div class="osum" data-act="sheet-toggle"><div class="chips">' + chips + '</div>' + head + '</div><div class="odet">' + details + '</div><div class="ofoot">' + foot + '</div></div>' +
     (state.itemsOpen ? itemsModal(L) : '');
 }
 
-// «Великі цифри»: коли замовлення вже готове, але ще не видане, номер та ім'я на весь екран.
-// Працює при вимкненому автоповороті: нахил телефону береться з акселерометра, і екран повертається програмно
+// «Великі цифри»: коли замовлення вже готове, але ще не видане, номер і ім’я на весь екран.
+// Працює й при вимкненому автоповороті: нахил телефона береться з акселерометра, і екран повертається програмно
 function syncBigTheme(active) {
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
-    if(!m.dataset.orig) m.dataset.orig = m.content;
-    m.content = active? '#0E1110' : m.dataset.orig;
+    if (!m.dataset.orig) m.dataset.orig = m.content;
+    m.content = active ? '#0E1110' : m.dataset.orig;
   });
 }
-function bigDigits() {
+function renderBigOverlay() {
   const L = state.live;
   const show = Boolean((L && L.phase === 'at_venue' && L.ready) && !state.orderEdit && (state.tilt || state.landscape));
   syncBigTheme(show);
-  if (!show) return ''; // поки йде правка даних, великі цифри не показуємо
-  if (!state.tilt && !state.landscape) return '';
+  document.documentElement.style.backgroundColor = show ? '#0E1110' : '';
+  document.body.style.backgroundColor = show ? '#0E1110' : '';
+  let el = document.getElementById('bigd-overlay');
+  if (!show) {
+    if (el) el.remove();
+    return;
+  }
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'bigd-overlay';
+    document.body.appendChild(el);
+  }
   const portrait = innerHeight >= innerWidth;
-  const rot = state.tilt && portrait? (state.tilt > 0 ? 'rot90' : 'rotm90') : '';
+  const rot = state.tilt && portrait ? (state.tilt > 0 ? ' rot90' : ' rotm90') : '';
   const group = c => '<span>' + esc(c.code.slice(1)) + '</span><b>' + esc(c.client) + '</b>';
-  return '<div class="bigd' + (L.second ? ' two' : '') + rot + '" aria-label="Великі цифри">' + group(L) + (L.second ? group(L.second) : '') + '</div>';
+  el.className = 'bigd' + (L.second ? ' two' : '') + rot;
+  el.setAttribute('aria-label', 'Великі цифри');
+  el.innerHTML = group(L) + (L.second ? group(L.second) : '');
 }
-const FLIP = /iPhone|iPad|iPod/.test(navigator.userAgent) ? -1: 1; // в iOS знак осі протилежний
+function bigDigits() {
+  queueMicrotask(renderBigOverlay);
+  return '';
+}
+const FLIP = /iPhone|iPad|iPod/.test(navigator.userAgent) ? -1 : 1; // в iOS знак осі протилежний
 function onMotion(e) {
   const a = e.accelerationIncludingGravity;
-  if (!a || ax == null) return;
-  const x = ax * FLIP;
-  const t = x > 6? 90: x <-6? -90 : Math.abs(x) < 3 ? 0: state.tilt; // між 3 і 6 лишаємо попереднє значення
-  if (t! = = state.tilt) {state.tilt = t; if (!state.orderEdit) renderLive(); } // під час правки форму не перемальовуємо, щоб не втратити введене
+  if (!a || a.x == null) return;
+  const x = a.x * FLIP;
+  const t = x > 6 ? 90 : x < -6 ? -90 : Math.abs(x) < 3 ? 0 : state.tilt; // між 3 і 6 лишаємо попереднє значення
+  if (t !== state.tilt) { state.tilt = t; if (!state.orderEdit) renderLive(); } // під час правки форму не перемальовуємо, щоб не втратити введене
 }
 let motionOn = false;
 function enableMotion(gesture) {
@@ -1122,15 +1138,15 @@ function enableMotion(gesture) {
     req.call(DeviceMotionEvent).then(r => { if (r === 'granted') window.addEventListener('devicemotion', onMotion); }).catch(() => {});
   } else { motionOn = true; window.addEventListener('devicemotion', onMotion); }
 }
-// тимчасово, для тестування: правка імені клієнта та номера, коли замовлення вже готове
+// тимчасово, для тестування: правка імені клієнта й номера, коли замовлення вже готове
 function saveOrderEdit() {
   const L = state.live;
-  if (! L) return false;
+  if (!L) return false;
   const vals = [];
   for (const [c, sfx] of [[L, ''], ...(L.second ? [[L.second, '2']] : [])]) {
     const name = document.querySelector('[name="oname' + sfx + '"]').value.trim();
     const code = document.querySelector('[name="ocode' + sfx + '"]').value.trim().replace(/^#/, '').toUpperCase();
-    if (!name) { toast('Вкажіть ім'я клієнта'); return false; }
+    if (!name) { toast('Вкажіть ім’я клієнта'); return false; }
     if (!/^[A-Z0-9]{3,8}$/.test(code)) { toast('Номер: 3–8 літер або цифр'); return false; }
     vals.push([c, name, code]);
   }
@@ -1146,25 +1162,25 @@ function render() {
   const order = m && byId(Number(m[1]));
   const home = !order && !['#/orders', '#/setup', '#/vehicle', '#/settings', '#/deliveries', '#/cash', '#/pay'].includes(h);
   if (h !== '#/vehicle') state.draft = null; else if (state.draft == null) state.draft = state.vehicle;
-  if(!home) state.dialog = false;
+  if (!home) state.dialog = false;
   if (h !== '#/menu') { state.editing = false; state.adding = false; }
   if (h !== '#/pay') state.payMethod = null;
   document.body.classList.toggle('map-mode', home);
   document.getElementById('map').classList.toggle('off', !home);
-  root.innerHTML = order? viewDetail(order) : h === '#/orders'? viewList() : h === '#/setup'? viewSetup() : h === '#/vehicle'? viewVehicle() : h === '#/menu'? viewHome() + viewMenu(!prevHash || prevHash === '#/') : h === '#/settings' ? viewSettings() : h === '#/deliveries'? viewDeliveries() : h === '#/cash'? viewCash() : h === '#/pay'? viewPay() : viewHome();
+  root.innerHTML = order ? viewDetail(order) : h === '#/orders' ? viewList() : h === '#/setup' ? viewSetup() : h === '#/vehicle' ? viewVehicle() : h === '#/menu' ? viewHome() + viewMenu(!prevHash || prevHash === '#/') : h === '#/settings' ? viewSettings() : h === '#/deliveries' ? viewDeliveries() : h === '#/cash' ? viewCash() : h === '#/pay' ? viewPay() : viewHome();
   prevHash = h;
 }
 
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
-  if (! b) return;
+  if (!b) return;
   if (Date.now() < slBlock) return;
   enableMotion(true);
-  const {act, id, tab} = b.dataset;
+  const { act, id, tab } = b.dataset;
   if (act === 'tab') state.tab = tab;
   if (act === 'online') location.hash = '#/setup';
   if (act === 'offline') askOffline();
-  if (act === 'offline-yes') { state.online = false; state.dialog = false; toast('Ві офлайн'); }
+  if (act === 'offline-yes') { state.online = false; state.dialog = false; toast('Ви офлайн'); }
   if (act === 'dialog-no') state.dialog = false;
   if (act === 'soon') return toast('Розділ ще в розробці');
   if (act === 'edit-profile') { state.editing = true; state.adding = false; }
@@ -1186,7 +1202,7 @@ document.addEventListener('click', e => {
     return;
   }
   if (act === 'order-tap') { // два швидкі натискання на номер відкривають правку (тимчасово, для тестування)
-    if (! dbl('order')) return;
+    if (!dbl('order')) return;
     state.orderEdit = true; state.expanded = true;
   }
   if (act === 'search-tap') { if (dbl('search')) requestOffer(); return; }
@@ -1226,7 +1242,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.matches('.pform input') && submitProfile()) render();
 });
 
-// вибір закладу: з нього приходитимуть наступні замовлення, маршрут будується від кур'єра до його координат
+// вибір закладу: з нього приходитимуть наступні замовлення, маршрут будується від курʼєра до його координат
 document.addEventListener('change', e => {
   if (!e.target.matches('input[name="location"]')) return;
   state.location = e.target.value;
@@ -1234,12 +1250,12 @@ document.addEventListener('change', e => {
   toast('Замовлення будуть із закладу: ' + LOCATIONS.find(l => l.id === state.location).venue);
 });
 
-// повзунки підтвердження: потягни білу кнопку праворуч до кінця
+// повзунки підтвердження: потягни білу кнопку вправо до кінця
 let sl = null;
 document.addEventListener('pointerdown', e => {
   const k = e.target.closest('.knob');
   if (!k) return;
-  sl = {k, x0: e.clientX, dx: 0, max: k.parentElement.clientWidth - k.offsetWidth - 12};
+  sl = { k, x0: e.clientX, dx: 0, max: k.parentElement.clientWidth - k.offsetWidth - 12 };
   k.setPointerCapture(e.pointerId);
   k.style.transition = 'none';
 });
@@ -1250,7 +1266,7 @@ document.addEventListener('pointermove', e => {
 });
 document.addEventListener('pointerup', () => {
   if (!sl) return;
-  const {k, dx, max} = sl;
+  const { k, dx, max } = sl;
   sl = null;
   if (dx > 5) slBlock = Date.now() + 400; // клік після перетягування ігноруємо
   if (dx > max * 0.8) liveNext();
@@ -1258,17 +1274,17 @@ document.addEventListener('pointerup', () => {
 });
 document.addEventListener('pointercancel', () => { if (sl) { sl.k.style.transform = ''; sl = null; } });
 
-// шторка: потягни за ручку чи заголовок вгору (розгорнути) або вниз (згорнути); коротке торкання перемикає її кліком
+// шторка: потягни за ручку чи заголовок вгору (розгорнути) або вниз (згорнути); короткий дотик перемикає її кліком
 let sd = null;
 document.addEventListener('pointerdown', e => { if (e.target.closest('.grab, .osum')) sd = { y0: e.clientY, dy: 0 }; });
 document.addEventListener('pointermove', e => { if (sd) sd.dy = e.clientY - sd.y0; });
 document.addEventListener('pointerup', () => {
   if (!sd) return;
-  const dy=sd.dy;
+  const dy = sd.dy;
   sd = null;
   if (Math.abs(dy) < 12) return;
   slBlock = Date.now() + 400; // клік після жесту ігноруємо
-  state.expanded = dy <0;
+  state.expanded = dy < 0;
   const sh = document.querySelector('.osheet');
   if (sh) sh.classList.toggle('exp', state.expanded);
 });
@@ -1282,7 +1298,7 @@ document.addEventListener('change', e => {
   toast(state.orderType === 'double' ? 'Наступні замовлення будуть подвійними' : 'Наступні замовлення будуть одинарними');
 });
 
-// Вибір способу оплати
+// вибір способу оплати
 document.addEventListener('change', e => {
   if (!e.target.matches('input[name="pay"]')) return;
   state.payMethod = e.target.value;
@@ -1290,16 +1306,16 @@ document.addEventListener('change', e => {
   root.querySelector('input[name="pay"]:checked').focus();
 });
 
-// «Налаштування»: виправлення заробітку й кількості замовлень за день
+// «Налаштування»: правка заробітку й кількості замовлень за день
 document.addEventListener('change', e => {
   const t = e.target;
   if (!t.matches('[data-day]')) return;
-  const n = Number (t. value);
+  const n = Number(t.value);
   if (t.value === '' || !Number.isFinite(n)) { render(); return; }
   const day = state.finance.days[t.dataset.day] || (state.finance.days[t.dataset.day] = {});
   if (t.dataset.field === 'count') day.count = Math.min(30, Math.max(0, Math.round(n)));
   else day.total = Math.min(99999, Math.max(0, Math.round(n * 100) / 100));
-  t.value = day [t.dataset.field];
+  t.value = day[t.dataset.field];
   saveFinance();
 });
 
