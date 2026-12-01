@@ -229,7 +229,7 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .blk{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
 .orow2{display:flex;justify-content:space-between;align-items:center}
 .lnk{display:inline-flex;align-items:center;gap:4px;padding:6px 0;border:0;background:none;color:var(--muted);font:500 16px var(--font);cursor:pointer}
-.lnk.call{color:#2A8659;font-weight:700}
+.lnk.call{color:var(--primary);font-weight:700}
 .hcard{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line)}
 .lnk2{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 0;border:0;background:none;color:var(--ink);font:500 17px var(--font);cursor:pointer}
 .info2{margin:0}.info2 dt{margin-top:10px;color:var(--muted);font-size:14px}.info2 dd{margin:0;font-size:17px}
@@ -238,20 +238,20 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .calls span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--line);font-size:22px}
 .ofoot{padding-top:8px}
 .wait{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 4px;text-align:center}
-.slide{position:relative;display:grid;place-items:center;height:64px;border-radius:99px;background:#2A8659;color:#fff;overflow:hidden;touch-action:none}
-.knob{position:absolute;left:6px;top:6px;display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:#fff;color:#2A8659;cursor:grab;touch-action:none}
+.slide{position:relative;display:grid;place-items:center;height:64px;border-radius:99px;background:var(--primary);color:var(--on-primary);overflow:hidden;touch-action:none}
+.knob{position:absolute;left:6px;top:6px;display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:#fff;color:var(--primary);cursor:grab;touch-action:none}
 .stxt{display:grid;text-align:center;pointer-events:none}.stxt b{font-size:19px}.stxt small{font-size:13px;opacity:.85}
 .isheet{padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px))}
 .ihead{display:flex;justify-content:space-between;align-items:center}.ihead h2{margin:0;font-size:24px}
 .ilist{list-style:none;margin:8px 0 16px;padding:0}.ilist li{padding:16px 0;border-bottom:1px solid var(--line);font-size:18px}
-.bigd{position:fixed;top:calc(-1 * env(safe-area-inset-top,0px) - 24px);left:calc(-1 * env(safe-area-inset-left,0px) - 24px);right:calc(-1 * env(safe-area-inset-right,0px) - 24px);bottom:calc(-1 * env(safe-area-inset-bottom,0px) - 48px);padding:calc(env(safe-area-inset-top,0px) + 24px) calc(env(safe-area-inset-right,0px) + 24px) calc(env(safe-area-inset-bottom,0px) + 48px) calc(env(safe-area-inset-left,0px) + 24px);z-index:2147483647;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;background:#0E1110;color:#EDEFEE}
+.bigd{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;background:#0E1110;color:#EDEFEE}
 .bigd span{font-size:34vmin;font-weight:800;line-height:1;letter-spacing:.04em}
 .bigd b{color:#38B27A;font-size:20vmin;line-height:1.1}
 .bigd.two{gap:1vmin}.bigd.two span{font-size:20vmin}.bigd.two b{font-size:11vmin}
 .ocard .chip2{justify-self:start}
-.bigd.rot90,.bigd.rotm90{left:-48px;top:-48px;right:auto;bottom:auto;width:calc(100dvh + 96px);height:calc(100dvw + 96px);transform-origin:0 0}
-.bigd.rot90{transform:translateX(calc(100dvw + 96px)) rotate(90deg)}
-.bigd.rotm90{transform:translateY(calc(100dvh + 96px)) rotate(-90deg)}
+.bigd.rot90,.bigd.rotm90{right:auto;bottom:auto;width:100vh;height:100vw;transform-origin:0 0}
+.bigd.rot90{transform:translateX(100vw) rotate(90deg)}
+.bigd.rotm90{transform:translateY(100vh) rotate(-90deg)}
 .grab,.osum{touch-action:none}
 .tapx{user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .busy{position:absolute;top:0;left:0;right:0;bottom:0;display:grid;place-items:center;z-index:5}
@@ -260,12 +260,6 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .pin{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .pin.venue{background:#6B4EFF}.pin.client{background:#1E8F5A}
 .pin.t{width:46px;height:46px;font-size:13px;font-weight:700;line-height:1.05;white-space:pre;text-align:center}
-
-.btn.action-green,
-.btn.action-green:disabled{
-  background:#2A8659;
-  color:#FFFFFF;
-}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -581,7 +575,7 @@ function viewHome() {
   const target = svg('<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>');
   const main = state.online
     ? '<button class="btn round danger" data-act="offline">Вийти офлайн</button>'
-    : '<button class="btn round action-green" data-act="online">Вийти онлайн</button>';
+    : '<button class="btn round" data-act="online">Вийти онлайн</button>';
   const dialog = state.dialog
     ? '<div class="scrim"></div><div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt">Ви дійсно бажаєте вийти офлайн?</h2>' +
       '<div class="dbtns"><button data-act="dialog-no">Ні</button><button data-act="offline-yes">Так</button></div></div>'
@@ -604,7 +598,7 @@ function viewSetup() {
   return topbar('#/', 'Закрити', svg('<path d="M6 6l12 12M18 6 6 18"/>'), 'Перед тим як ви почнете') +
     '<a class="vrow" href="#/vehicle"><span class="ico">' + v.ico + '</span><span><b>Спосіб доставки</b><small>' + v.label + '</small></span>' + svg('<path d="M9 5l7 7-7 7"/>') + '</a>' +
     '<h2 class="sec">Перевірте свої налаштування</h2><ul class="checks">' + rows + '</ul>' +
-    '<div class="bar"><button class="btn round action-green" data-act="confirm"' + (allOk ? '' : ' disabled') + '>Підтвердити</button></div>';
+    '<div class="bar"><button class="btn round" data-act="confirm"' + (allOk ? '' : ' disabled') + '>Підтвердити</button></div>';
 }
 
 function viewVehicle() {
@@ -1047,7 +1041,7 @@ function liveUI() {
     return '<button class="decline" data-act="decline">Відхилити</button>' +
       '<div class="ocard">' + (S ? '<span class="chip2 ok">Подвійне замовлення</span>' : '') +
       '<div class="orow"><span class="oi">🍴</span><div><b>' + esc(L.venue.name) + '</b><span>' + esc(L.venue.address) + '</span><small>~' + L.toVenue + ' хв</small></div></div>' + rows +
-      '<button class="btn round action-green" data-act="accept">' + (L.toVenue + L.toClient + (S ? S.toClient : 0)) + ' хв, ' + fmtMoney2(L.fee + (S ? S.fee : 0)) + '</button></div>';
+      '<button class="btn round" data-act="accept">' + (L.toVenue + L.toClient + (S ? S.toClient : 0)) + ' хв, ' + fmtMoney2(L.fee + (S ? S.fee : 0)) + '</button></div>';
   }
   const toClient = ['to_client', 'at_client', 'to_client2', 'at_client2'].includes(L.phase);
   const cur = curOf(L);
@@ -1087,50 +1081,14 @@ function liveUI() {
 
 // «Великі цифри»: коли замовлення вже готове, але ще не видане, номер і ім’я на весь екран.
 // Працює й при вимкненому автоповороті: нахил телефона береться з акселерометра, і екран повертається програмно
-function syncBigTheme(active) {
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
-    if (!m.dataset.orig) m.dataset.orig = m.content;
-    m.content = active ? '#0E1110' : m.dataset.orig;
-  });
-}
-let bigFsRequested = false;
-function syncBigFullscreen(show) {
-  if (!document.documentElement.requestFullscreen) return;
-  if (show && !document.fullscreenElement && !bigFsRequested) {
-    bigFsRequested = true;
-    document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => { bigFsRequested = false; });
-  } else if (!show) {
-    bigFsRequested = false;
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  }
-}
-function renderBigOverlay() {
+function bigDigits() {
   const L = state.live;
-  const show = Boolean((L && L.phase === 'at_venue' && L.ready) && !state.orderEdit && (state.tilt || state.landscape));
-  syncBigTheme(show);
-  syncBigFullscreen(show);
-  document.documentElement.style.backgroundColor = show ? '#0E1110' : '';
-  document.body.style.backgroundColor = show ? '#0E1110' : '';
-  let el = document.getElementById('bigd-overlay');
-  if (!show) {
-    if (el) el.remove();
-    return;
-  }
-  if (!el) {
-    el = document.createElement('div');
-    el.id = 'bigd-overlay';
-    document.body.appendChild(el);
-  }
+  if (!(L && L.phase === 'at_venue' && L.ready) || state.orderEdit) return ''; // поки йде правка даних, великі цифри не показуємо
+  if (!state.tilt && !state.landscape) return '';
   const portrait = innerHeight >= innerWidth;
   const rot = state.tilt && portrait ? (state.tilt > 0 ? ' rot90' : ' rotm90') : '';
   const group = c => '<span>' + esc(c.code.slice(1)) + '</span><b>' + esc(c.client) + '</b>';
-  el.className = 'bigd' + (L.second ? ' two' : '') + rot;
-  el.setAttribute('aria-label', 'Великі цифри');
-  el.innerHTML = group(L) + (L.second ? group(L.second) : '');
-}
-function bigDigits() {
-  queueMicrotask(renderBigOverlay);
-  return '';
+  return '<div class="bigd' + (L.second ? ' two' : '') + rot + '" aria-label="Великі цифри">' + group(L) + (L.second ? group(L.second) : '') + '</div>';
 }
 const FLIP = /iPhone|iPad|iPod/.test(navigator.userAgent) ? -1 : 1; // в iOS знак осі протилежний
 function onMotion(e) {
